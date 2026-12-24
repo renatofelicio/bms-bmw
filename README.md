@@ -8,9 +8,19 @@ e guarda o histórico de cada carro. Funciona sem internet e sem contas.
 
 **Faça *fork*, use e melhore à vontade.** Toda a ajuda é bem-vinda, e desde já obrigado a quem contribuir.
 
-*English: Windows tool that reads the high-voltage battery health of BMW EVs over an ENET cable. Read-only, offline.
+*English: [download the installer](https://github.com/renatofelicio/bms-bmw/releases/latest). Windows tool that reads the high-voltage battery health of BMW EVs over an ENET cable. Read-only, offline.
 Tested on BMW Gen5 (a 2022 iX3 G08); other models are still untested. Feel free to fork and improve it: contributions,
 testers and issues in English are all welcome. Thank you!*
+
+## Descarregar
+**[⬇ Descarregar o instalador](https://github.com/renatofelicio/bms-bmw/releases/latest)** (ficheiro `BMS-BMW-Instalar-….exe`)
+
+Para Windows 10 ou 11 de 64 bits. Traz tudo dentro: não precisa de Python, de administrador nem de internet para funcionar.
+A janela usa o Microsoft Edge, que já vem com o Windows (ou o Chrome; se não houver nenhum, abre no navegador do PC).
+Na mesma página há uma versão *Portátil*, que não se instala.
+
+O Windows pode avisar "editor desconhecido", porque o programa não está assinado: *Mais informações → Executar mesmo assim*.
+O instalador é construído e testado pelo GitHub a partir deste código.
 
 > **Em testes.** Use por sua conta e risco. Projeto independente, sem ligação à BMW. O resultado é informativo:
 > para efeitos de garantia só conta o teste oficial da BMW.
@@ -32,15 +42,18 @@ escreva, apague avarias, faça reset, corra rotinas ou peça acesso de seguranç
 A carga e a saúde da bateria de 12 V estão protegidas no carro e não são lidas (só a tensão).
 
 ## Usar
-Precisa de Windows 10 ou 11, [Python 3.12](https://www.python.org/downloads/) e um cabo ENET. Não há bibliotecas para instalar.
+Precisa do programa instalado (acima) e de um cabo ENET.
 
-1. Descarregue o código e abra `Iniciar BMS.bat` (ou `python -m bmsapp`).
+1. Abra o **BMS BMW** no ambiente de trabalho ou no menu Iniciar. Se a firewall perguntar, permita em redes **privadas**.
 2. Ligue o cabo à ficha OBD e ao PC. Carregue em **START sem pisar o travão**.
 3. **Ligar** → confirme o VIN e o modelo → **iniciar teste**. Demora cerca de um minuto.
 
 Se o carro não for encontrado, dê à placa de rede do PC o IP `169.254.1.10`, máscara `255.255.0.0`.
 
-Para criar um `.exe` que não precisa de Python: `Gerar exe.bat` (fica em `build\exe\`).
+O histórico fica em `%LocalAppData%\Programs\BMS BMW\dados`. Mantém-se nas atualizações; ao desinstalar, o programa pergunta se o quer apagar.
+
+**A partir do código:** com [Python 3.12](https://www.python.org/downloads/), abra `Iniciar BMS.bat` (não há bibliotecas para instalar).
+`Gerar exe.bat` cria um `.exe` em `build\exe\`.
 
 **Sem carro:** a app tem um carro simulado. Para simular um i3, defina antes `BMS_SIMULA=i3`.
 
