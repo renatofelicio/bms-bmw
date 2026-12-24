@@ -11,6 +11,8 @@
 !/Gerar exe.bat
 !/bmsapp/
 !/testes/
+!/instalador/
+!/.github/
 __pycache__/
 *.pyc
 *.bak

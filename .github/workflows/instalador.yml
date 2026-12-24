@@ -1,0 +1,89 @@
+name: Testes e instalador
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -X utf8 testes/testar.py
+  instalador:
+    runs-on: windows-2022
+    defaults:
+      run: {shell: pwsh}
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Versão
+        run: |
+          $v = if ($env:GITHUB_REF -like 'refs/tags/v*') { $env:GITHUB_REF_NAME.Substring(1) } else { '0.0.0' }
+          "VERSAO=$v" >> $env:GITHUB_ENV
+      - name: Programa
+        run: |
+          pip install --quiet pyinstaller==6.22.3
+          $d = @('--add-data', "$pwd\bmsapp\estatico;bmsapp/estatico", '--add-data', "$pwd\bmsapp\perfis\bmw_ev.json;bmsapp/perfis",
+                 '--add-data', "$pwd\bmsapp\perfis\bmw_i3.json;bmsapp/perfis", '--add-data', "$pwd\bmsapp\modelos;bmsapp/modelos")
+          pyinstaller --noconfirm --onedir --noconsole --name "BMS BMW" --distpath build/pasta --workpath build/tmp1 --specpath build @d bms_bmw.py
+          if ($LASTEXITCODE) { exit 1 }
+          pyinstaller --noconfirm --onefile --noconsole --name "BMS-BMW-Portatil-$env:VERSAO" --distpath build/saida --workpath build/tmp2 --specpath build @d bms_bmw.py
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Instalador
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc "/DVersao=$env:VERSAO" instalador\bms_bmw.iss
+          exit $LASTEXITCODE
+      - name: Instalar, usar e desinstalar
+        run: |
+          $app = "$env:LOCALAPPDATA\Programs\BMS BMW"
+          $s = (Resolve-Path "build\saida\BMS-BMW-Instalar-*.exe").Path
+          foreach ($vez in 1, 2) {  # a 2.ª vez é uma atualização por cima
+            $p = Start-Process $s '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait -PassThru
+            if ($p.ExitCode) { throw "instalador: $($p.ExitCode)" }
+          }
+          if (-not (Test-Path "$([Environment]::GetFolderPath('Programs'))\BMS BMW.lnk")) { throw 'sem atalho no menu Iniciar' }
+          python testes/executavel.py "$app\BMS BMW.exe"
+          if ($LASTEXITCODE) { exit 1 }
+          Start-Sleep 3
+          Start-Process "$app\unins000.exe" '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait
+          Start-Sleep 5
+          if (Test-Path "$app\BMS BMW.exe") { throw 'não desinstalou' }
+          if (-not (Test-Path "$app\dados\bms.sqlite")) { throw 'apagou o histórico sem perguntar' }
+          'OK   desinstala e guarda o histórico'
+      - name: Versão portátil
+        run: |
+          mkdir "$env:RUNNER_TEMP\portatil" | Out-Null
+          copy build\saida\BMS-BMW-Portatil-*.exe "$env:RUNNER_TEMP\portatil\BMS BMW.exe"
+          python testes/executavel.py "$env:RUNNER_TEMP\portatil\BMS BMW.exe"
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v4
+        with: {name: instalador, path: build/saida/*.exe, retention-days: 5}
+  publicar:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [testes, instalador]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: instalador}
+      - run: |
+          { echo 'Descarregue **BMS-BMW-Instalar** e abra-o. Não precisa de Python nem de administrador.'
+            echo 'O *Portatil* é o mesmo programa sem instalação: ponha-o numa pasta sua e abra.'
+            echo
+            echo 'O Windows pode avisar "editor desconhecido", porque o programa não está assinado: *Mais informações → Executar mesmo assim*.'
+            echo; echo 'SHA-256:'; echo '```'; sha256sum *.exe; echo '```'; } > notas.md
+          gh release create "$GITHUB_REF_NAME" *.exe --title "BMS BMW $GITHUB_REF_NAME" --notes-file notas.md
