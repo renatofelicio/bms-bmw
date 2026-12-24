@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMS BMW – Saúde da bateria</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--tx:#14202e;--mut:#64748b;--bd:#e4e8ee;--bd2:#d3d9e2;--pri:#1c69d4;--pri2:#0f4a9c;--pribg:#eaf2fd;--ok:#16874a;--warn:#c27c00;--bad:#d03a33;--okbg:#e8f6ee;--warnbg:#fff4de;--badbg:#fdeceb;--r:16px;--sh:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05)}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
+header.top{background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;padding:12px 28px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-m{width:34px;height:34px;border-radius:10px;background:var(--tx);display:grid;place-items:center}
+.brand h1{font-size:17px;margin:0;line-height:1.1;letter-spacing:.01em}
+.brand small{display:block;font-size:12px;color:var(--mut);font-weight:500;letter-spacing:0}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#475569;text-decoration:none;padding:8px 16px;border-radius:99px;font-weight:600;font-size:14px;transition:background .15s}
+nav a.ativo{background:var(--tx);color:#fff}
+nav a:hover:not(.ativo){background:#eef1f5;color:var(--tx)}
+main{max-width:1180px;margin:0 auto;padding:28px 28px 48px}
+h2{margin:4px 0 16px;font-size:26px;letter-spacing:-.01em}
+h3{margin:22px 0 10px;font-size:17px}
+a{color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:24px;margin-bottom:22px;box-shadow:var(--sh)}
+.card>h3:first-child,.card>.sec-h:first-child{margin-top:0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.sec-h h3{margin:0;font-size:18px}
+.sec-h .sub{color:var(--mut);font-size:13px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mut{color:var(--mut)}.small{font-size:13px}
+button,.btn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--bd2);background:#fff;color:var(--tx);padding:9px 18px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block;transition:background .15s,border-color .15s}
+button:hover,.btn:hover{background:#f1f4f8;border-color:#b9c2cf}
+button.pri,.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+button.pri:hover,.btn.pri:hover{background:var(--pri2);border-color:var(--pri2)}
+button.perigo{color:var(--bad)}
+button.peq{padding:5px 12px;font-size:13px}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+input,select,textarea{font:inherit;padding:9px 12px;border:1px solid var(--bd2);border-radius:10px;background:#fff;color:var(--tx);max-width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #bcd5f6;border-color:var(--pri)}
+textarea{width:100%}
+label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.campo{display:inline-block;margin-right:12px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);background:#fafbfc;font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.clicavel{cursor:pointer}tr.clicavel:hover{background:#f4f8fe}
+.tw{overflow-x:auto}
+.badge{display:inline-block;padding:3px 12px;border-radius:99px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.b-bom{background:var(--okbg);color:var(--ok)}.b-atenção{background:var(--warnbg);color:var(--warn)}.b-problema{background:var(--badbg);color:var(--bad)}.b-nd{background:#eceff4;color:var(--mut)}
+.conf{display:inline-block;margin-left:6px;padding:0 7px;border-radius:6px;font-size:10.5px;font-weight:700;background:var(--warnbg);color:#8a5a00;border:1px solid #f0d28a;vertical-align:middle;cursor:help;text-transform:none;letter-spacing:0}
+.log{background:#0d1420;color:#bfe8c8;font:13px/1.4 Consolas,monospace;padding:12px;border-radius:10px;max-height:260px;overflow:auto;white-space:pre-wrap;margin-top:10px}
+.check li{margin:5px 0}
+.ach{border:2px solid var(--bd);border-radius:12px;padding:12px 16px;cursor:pointer;margin:8px 0;background:#fff}
+.ach:hover{border-color:var(--pri)}.ach.sel{border-color:var(--pri);background:var(--pribg)}
+.aviso{background:var(--warnbg);border:1px solid #f0d28a;padding:12px 16px;border-radius:12px;margin:12px 0}
+.erro{background:var(--badbg);border:1px solid #f1b0ac;color:#8e1f1a;padding:12px 16px;border-radius:12px;margin:12px 0}
+.ok{background:var(--okbg);border:1px solid #a9dcbb;color:#14683a;padding:12px 16px;border-radius:12px;margin:12px 0}
+.itens{display:grid;gap:4px 28px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.it{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--bd);padding:7px 0}
+.it .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.nl{color:var(--mut)}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+svg text{font:11px system-ui,sans-serif;fill:#64748b}
+.graf{width:100%;height:auto;display:block}
+.graf-t{font-weight:700;margin:4px 0 8px;font-size:14px}
+.mono{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;word-break:break-all}
+tr.mudou{background:#fff4dc}
+.prog{height:10px;background:#e3e8ef;border-radius:6px;overflow:hidden;margin:10px 0}.prog>div{height:100%;background:var(--pri);width:0}
+.rodape{margin-top:28px;font-size:12.5px;color:var(--mut);border-top:1px solid var(--bd);padding-top:12px}
+.print-only{display:none}
+.vazio{text-align:center;padding:48px 24px}
+.vazio svg{max-width:280px;margin:0 auto 12px;display:block}
+
+/* ---- KPI ---- */
+.kpis{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin:8px 0}
+.kpi{border:1px solid var(--bd);border-radius:14px;padding:16px 18px;background:#fff}
+.kpi .l{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.kpi .v{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:4px;letter-spacing:-.01em}
+.kpi .u{font-size:14px;font-weight:600;color:var(--mut);margin-left:4px}
+.kpi .s{font-size:12.5px;color:var(--mut);margin-top:2px}
+.kpis.ind{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kpis.ind .kpi{background:#fafbfd}
+.kpis.ind .kpi .v{font-size:22px}
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+
+/* ---- matrícula / carro ---- */
+.placa{display:inline-flex;align-items:stretch;border:2px solid #1b2430;border-radius:7px;background:#fff;overflow:hidden;box-shadow:0 1px 3px rgba(16,24,40,.18);vertical-align:middle}
+.placa-ue{background:#0a3a96;color:#fff;font:700 12px/1 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;padding:5px 5px 4px;min-width:23px}
+.placa-ue i{width:13px;height:13px;border-radius:50%;border:2px dotted #fc0;display:block}
+.placa-n{font:700 22px/1 Consolas,"Cascadia Mono","Courier New",monospace;letter-spacing:.09em;color:#0b0f14;padding:7px 14px 7px 12px;display:flex;align-items:center}
+.placa.g .placa-n{font-size:28px;padding:9px 18px 9px 14px}
+.placa.g .placa-ue{min-width:28px;font-size:14px}
+.placa.g .placa-ue i{width:16px;height:16px}
+.car{display:block;width:100%;height:auto}
+.car text{display:none}
+
+/* ---- garagem ---- */
+.gar{display:grid;grid-template-columns:minmax(260px,1fr) minmax(320px,1.15fr);gap:28px;padding:0;overflow:hidden}
+.gar-l{background:linear-gradient(180deg,#f7f9fc,#eef2f7);padding:28px 24px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-right:1px solid var(--bd)}
+.gar-l .car{max-width:380px}
+.gar-r{padding:26px 28px 24px 0;display:flex;flex-direction:column;gap:16px}
+.gar-nome{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.gar-mod{color:var(--mut);font-size:14px;margin-top:2px}
+.gar-vin{color:var(--mut);margin-top:6px;font:12.5px Consolas,monospace;letter-spacing:.04em}
+.gar-met{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.gar-km{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.02em}
+.gar-km small{font-size:16px;color:var(--mut);font-weight:600;margin-left:6px;letter-spacing:0}
+.gar-sub{font-size:13px;color:var(--mut);margin-top:6px}
+.gar-linhas{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;padding:14px 0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.gar-linhas .l{font-size:11.5px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.gar-linhas .v{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.gar-ac{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gar-ed{display:none;background:#f7f9fc;border:1px solid var(--bd);border-radius:12px;padding:14px 14px 4px}
+.gar-ed.on{display:block}
+.chip-st{display:inline-flex;align-items:center;gap:7px;padding:5px 14px 5px 11px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
+.chip-st i{width:9px;height:9px;border-radius:50%;background:currentColor;display:block}
+.chip-st.bom{background:var(--okbg);color:var(--ok)}.chip-st.atencao{background:var(--warnbg);color:var(--warn)}.chip-st.problema{background:var(--badbg);color:var(--bad)}.chip-st.nd{background:#eceff4;color:var(--mut)}
+.gauge{display:block;flex:none}
+
+/* ---- hero do relatório ---- */
+.hero{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(280px,1.2fr) auto;gap:30px;align-items:center;padding:28px}
+.hero-car{display:flex;flex-direction:column;align-items:center;gap:14px}
+.hero-car .car{max-width:340px}
+.hero-nome{font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.hero-mod{color:var(--mut);font-size:14px;margin-top:2px}
+.hero-vin{font:12.5px Consolas,monospace;color:var(--mut);margin:6px 0 14px;letter-spacing:.04em}
+.hero-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.hero-meta .l{font-size:11.5px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.hero-meta .v{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.hero-g{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.hero-g .rg{font-size:12.5px;color:var(--mut)}
+.estado{display:flex;gap:14px;align-items:flex-start;padding:16px 20px;border-radius:14px;margin:0 0 22px;border:1px solid}
+.estado.bom{background:var(--okbg);border-color:#b7e0c6}.estado.atenção{background:var(--warnbg);border-color:#f0d28a}.estado.problema{background:var(--badbg);border-color:#f1b0ac}.estado.nd{background:#eceff4;border-color:var(--bd)}
+.estado .luz{width:14px;height:14px;border-radius:50%;flex:none;margin-top:5px}
+.estado h4{margin:2px 0 0;font-size:16px}.estado ul{margin:4px 0 0;padding-left:18px}
+
+/* ---- barra de energia ---- */
+.ebar{display:flex;height:46px;border-radius:12px;overflow:hidden;background:#eef1f5;border:1px solid var(--bd2)}
+.ebar>div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;min-width:0;white-space:nowrap;overflow:hidden}
+.ebar .eu{background:#1c69d4;color:#fff}.ebar .er{background:#a9c8ec;color:#0b2a52}.ebar .ep{background:repeating-linear-gradient(135deg,#f6c9c6,#f6c9c6 6px,#fbe3e1 6px,#fbe3e1 12px);color:#8e1f1a}
+.eleg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.eleg>div{display:flex;gap:10px;align-items:flex-start;font-size:13.5px}
+.eleg i{width:14px;height:14px;border-radius:4px;flex:none;margin-top:3px;display:block}
+.eleg b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.eleg span{color:var(--mut);font-size:12.5px}
+.eleg .eu{background:#1c69d4}.eleg .er{background:#a9c8ec}.eleg .ep{background:#f6c9c6;border:1px solid #e9a4a0}
+
+/* ---- pack ---- */
+.pk-tool{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--bd2);border-radius:11px;overflow:hidden;background:#fff}
+.seg button{border:0;border-radius:0;padding:8px 18px;border-right:1px solid var(--bd2)}
+.seg button:last-child{border-right:0}
+.seg button.pri{background:var(--tx);color:#fff}
+.pk-info{min-height:64px;border:1px solid var(--bd);background:#f7f9fc;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}
+.pk-info .h{font-weight:700;font-size:15px;flex-basis:100%}
+.pk-info span b{font-variant-numeric:tabular-nums}
+.pk-info .hint{color:var(--mut)}
+.pack{position:relative;border:3px solid #7b8798;border-radius:34px;background:#eef1f5;padding:30px 22px 22px;margin:14px 28px 0}
+.pack:before,.pack:after{content:"";position:absolute;top:-14px;width:46px;height:14px;border:3px solid #7b8798;border-bottom:0;border-radius:7px 7px 0 0;background:#c9d0da}
+.pack:before{left:48px}.pack:after{right:48px}
+.pack .term{position:absolute;top:-34px;font:700 12px system-ui;color:#64748b}
+.pack .term.p{left:61px}.pack .term.m{right:61px}
+.pk-mods{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.mod{background:#fff;border:1px solid var(--bd2);border-radius:14px;padding:10px 10px 10px}
+.mod-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.mod-h b{font-size:12.5px}.mod-h span{font-size:11px;color:var(--mut)}
+.mod-c{display:grid;gap:3px}
+.modcap{border-radius:10px;padding:16px 6px;text-align:center;font-size:22px;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pc{border-radius:5px;text-align:center;font-size:11px;font-weight:600;line-height:1;padding:8px 0;cursor:pointer;font-variant-numeric:tabular-nums;border:2px solid transparent;background:#e3e8ef;color:#667085;user-select:none}
+.pc:hover{transform:scale(1.12);position:relative;z-index:2;box-shadow:0 2px 8px rgba(16,24,40,.3)}
+.pc.sel{outline:2px solid var(--tx);outline-offset:1px}
+.pc.min{border-color:#d03a33;box-shadow:0 0 0 1px #fff inset}
+.pc.fr{border-color:#e39a00;box-shadow:0 0 0 1px #fff inset}
+.pc[data-k="0"]{background:#deebf9;color:#1b2430}.pc[data-k="1"]{background:#a9c8ec;color:#1b2430}.pc[data-k="2"]{background:#6b9fdc;color:#0b1a2e}.pc[data-k="3"]{background:#2f6fba;color:#fff}.pc[data-k="4"]{background:#123f7a;color:#fff}
+.mod-t{display:flex;gap:5px;margin-top:9px;padding-top:8px;border-top:1px dashed var(--bd2)}
+.tp{flex:1;text-align:center;border-radius:99px;font-size:10.5px;font-weight:700;padding:3px 0;cursor:pointer;background:#fde9d9;color:#5a2a0b;font-variant-numeric:tabular-nums;border:1px solid transparent}
+.tp.sel{border-color:var(--tx)}
+.tp[data-k="0"]{background:#fde9d9}.tp[data-k="1"]{background:#fbc79c}.tp[data-k="2"]{background:#f59e6b;color:#2a1000}.tp[data-k="3"]{background:#e0683f;color:#fff}.tp[data-k="4"]{background:#a63416;color:#fff}
+.pk-leg{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin-top:16px;font-size:12.5px;color:var(--mut)}
+.pk-leg .sw{display:inline-flex;align-items:center;gap:6px}
+.pk-leg .esc{display:inline-flex;gap:2px;align-items:center}
+.pk-leg .esc i{width:22px;height:12px;display:block}
+.pk-leg .lg{display:none}.pack-wrap[data-modo="t"] .lg.t,.pack-wrap[data-modo="s"] .lg.s,.pack-wrap[data-modo="c"] .lg.c{display:inline}
+.pk-leg .o{display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid;vertical-align:-3px;margin-right:4px;background:#fff}
+.pk-nota{font-size:12.5px;color:#8a93a3;margin-top:10px}
+.pk-out{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;align-items:center;font-size:13px}
+.chip.fr{background:var(--warnbg);border-color:#f0d28a}
+.chip{display:inline-block;border:1px solid var(--bd);background:#fafbfd;border-radius:99px;padding:2px 11px;font-size:12.5px;font-variant-numeric:tabular-nums}
+
+/* ---- histogramas / 12 V / DTC / análise ---- */
+.hists{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.hist{border:1px solid var(--bd);border-radius:14px;padding:14px 16px}
+.an-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.an{border-left:4px solid;border-radius:6px 12px 12px 6px;padding:12px 16px;break-inside:avoid}
+.an .t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.an .t b{font-size:14.5px}
+.an .t em{font-style:normal;font-size:11px;font-weight:700;border:1px solid;padding:1px 9px;border-radius:99px;white-space:nowrap}
+.an p{margin:5px 0 0;font-size:13.5px;line-height:1.55}
+.an.ok{background:#f0f8e8;color:#27500a;border-color:#639922}.an.atencao{background:#fdf3e1;color:#633806;border-color:#ba7517}.an.problema{background:#fcecec;color:#791f1f;border-color:#e24b4a}.an.info{background:#eaf3fc;color:#0c447c;border-color:#378add}
+.an.ok,.an.atencao,.an.problema,.an.info{margin:0}
+.v12{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:center}
+.dtc-e{border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.dtc-h{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:6px}.dtc-h .sub{margin-left:auto;display:flex;gap:6px}
+.dtc td.m{width:1%;white-space:nowrap}
+.fl{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.fl-min{background:var(--badbg);color:var(--bad)}.fl-fr{background:var(--warnbg);color:var(--warn)}.fl-max{background:var(--okbg);color:var(--ok)}.fl-n{background:#eef1f5;color:var(--mut)}
+.dt{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--badbg);color:var(--bad);margin:0 6px 4px 0}
+.dt.p{background:var(--warnbg);color:var(--warn)}.dt.h{background:#eceff4;color:#475569}
+.ordena th{cursor:pointer;user-select:none;white-space:nowrap}
+.ordena th:hover{color:var(--tx)}
+.ordena th.on{color:var(--tx)}
+.ordena th.on:after{content:" ▲"}.ordena th.on.d:after{content:" ▼"}
+.tcel{max-height:560px;overflow:auto;border:1px solid var(--bd);border-radius:12px}
+.tcel thead th{position:sticky;top:0;z-index:1}
+.hist-nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.hv{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(300px,1.6fr) auto;gap:28px;align-items:center;padding:26px 28px}
+.hv-car{display:flex;flex-direction:column;align-items:center;gap:12px}.hv-car .car{max-width:280px}
+.bg-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.leg-t{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:6px}
+
+
+button.grande,.btn.grande{padding:14px 28px;font-size:16px;border-radius:12px}
+.wz-steps{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.wz-steps>div{flex:1;min-width:130px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--mut);padding:10px 14px;border-radius:12px;background:#eef1f5}
+.wz-steps b{width:26px;height:26px;border-radius:50%;background:#cfd6e0;color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.wz-steps .atual{background:var(--pribg);color:var(--pri2)}.wz-steps .atual b{background:var(--pri)}
+.wz-steps .feito{background:var(--okbg);color:var(--ok)}.wz-steps .feito b{background:var(--ok)}
+.wz-card{padding:30px}
+.wz-lista li{margin:8px 0;font-size:16px}
+.wz-spin{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px;color:var(--mut)}
+.wz-spin i{width:42px;height:42px;border-radius:50%;border:4px solid #dde6f3;border-top-color:var(--pri);animation:gira .9s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.wz-id{display:grid;grid-template-columns:minmax(220px,.8fr) 1.4fr;gap:34px;align-items:start}
+.wz-car{background:linear-gradient(180deg,#f7f9fc,#eef2f7);border-radius:14px;padding:26px 16px}
+.wz-vin{font:700 24px Consolas,monospace;letter-spacing:.06em;word-break:break-all}
+.wz-run{display:flex;gap:34px;align-items:center;flex-wrap:wrap}
+.wz-passo{font-size:18px;font-weight:600;min-height:28px}
+.wz-ok{width:84px;height:84px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:0 auto}
+@media (max-width:760px){.wz-id{grid-template-columns:1fr}}
+@media (max-width:980px){
+ .gar{grid-template-columns:1fr}.gar-l{border-right:0;border-bottom:1px solid var(--bd)}.gar-r{padding:22px}
+ .hero,.hv{grid-template-columns:1fr;justify-items:center;text-align:center}.hero-meta{text-align:left;width:100%}
+ .pk-mods{grid-template-columns:repeat(2,1fr)}.hists,.v12{grid-template-columns:1fr}.kpis.k4{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+ main{padding:14px}header.top{padding:10px 14px}.card{padding:16px}
+ .pk-mods{grid-template-columns:1fr}.pack{margin:14px 0 0;padding:26px 12px 14px}.kpi .v{font-size:26px}
+ .an-grid{grid-template-columns:1fr}.gar-met{grid-template-columns:1fr}.hero,.hv{padding:18px}
+}
+@media print{
+ @page{size:A4;margin:12mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff;font-size:11.5px}header.top,.noprint,button,.btn,nav{display:none!important}
+ main{max-width:none;padding:0}
+ .card{box-shadow:none;border-color:#cfd5de;border-radius:10px;padding:14px;margin-bottom:12px;break-inside:avoid;page-break-inside:avoid}
+ .card.longo{break-inside:auto;page-break-inside:auto}
+ .pb{break-before:page;page-break-before:always}
+ .print-only{display:block}.log{display:none}
+ .kpi{break-inside:avoid}.kpi .v{font-size:22px}.an{break-inside:avoid}
+ .pk-info{display:none}.pack{margin-top:18px}.pc{padding:6px 0;font-size:10px}.pc:hover{transform:none;box-shadow:none}
+ .tcel{max-height:none;overflow:visible;border:0}.tcel thead th{position:static}
+ table{font-size:10.5px}th,td{padding:3px 8px}tr{break-inside:avoid}
+ .hero{padding:10px}.hero-car .car{max-width:250px}
+ h2{font-size:20px}
+ /* A4 é estreito e apanhava a disposição de telemóvel: repõe a de ecrã, mais compacta */
+ .hero{grid-template-columns:200px 1fr 160px!important;gap:16px;text-align:left}.hero-g svg{max-width:150px;height:auto}
+ .hero-nome{font-size:22px}
+ .placa,.placa *{white-space:nowrap}.hero-car .placa{zoom:.7}
+ .sec-h,.dtc-h{break-after:avoid;page-break-after:avoid}.sec-h+*{break-before:avoid}
+ .mod-h b{white-space:nowrap;font-size:8.5px}
+ .kpis,.kpis.k4{grid-template-columns:repeat(4,1fr)!important;gap:8px}.kpi{padding:8px 10px}
+ .hists,.v12{grid-template-columns:1fr 1fr!important}
+ .pk-mods{grid-template-columns:repeat(5,1fr)!important;gap:8px}.pack{margin:18px 0 0;padding:16px 8px 8px}
+ .mod{padding:6px}.mod-h{font-size:9.5px;display:block}.mod-h span{display:block;font-size:8.5px}.pc{padding:3px 0;font-size:9px}
+ .mod-t{gap:3px}.tp{font-size:7.5px;padding:2px 3px;white-space:nowrap}
+ .pb{break-before:auto;page-break-before:auto}.card:has(.an){break-inside:auto;page-break-inside:auto}
+ .tcel th,.tcel td{padding:1px 6px;font-size:9px;line-height:1.35}.tcel .fl{padding:0 5px;font-size:8.5px}
+}
+.carro-foto.fmod{aspect-ratio:1.6;object-position:center;mix-blend-mode:normal;border-radius:10px}.credito{display:block;font-size:10.5px;color:var(--mut);margin-top:5px;text-align:center}.credito a{color:inherit}
+.mod-cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.mod-cat .card{margin:0}
+.carro-wrap{display:block;width:100%}.carro-foto{display:block;width:100%;aspect-ratio:2.3;object-fit:cover;object-position:55% 55%;mix-blend-mode:multiply}
+.carro-foto.fbmw{object-view-box:inset(23% 16% 16% 12%);aspect-ratio:2.1;object-fit:contain;object-position:center;mix-blend-mode:normal}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="brand-m"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="16" height="10" rx="2.5"/><path d="M21 10.5v3"/><path d="M11.5 9.5l-2 3h3l-2 3" stroke-width="1.6"/></svg></div><h1>BMS BMW<small>Saúde da bateria de alta tensão</small></h1></div>
+<nav id="nav">
+<a href="#garagem" data-r="garagem">Garagem</a>
+<a href="#ligar" data-r="ligar">Ligar</a>
+<a href="#veiculos" data-r="veiculos">Veículos</a>
+<a href="#modelos" data-r="modelos">Modelos</a>
+<a href="#descoberta" data-r="descoberta">Descoberta</a>
+</nav></header>
+<main id="app"></main>
+<script>
+"use strict";
+/* ================= utilitários ================= */
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isNum = x => typeof x === "number" && isFinite(x);
+function fmt(n, d) {
+  if (!isNum(n)) return "—";
+  if (d == null) d = Math.abs(n) >= 100 ? 1 : 2;
+  return n.toLocaleString("pt-PT", {minimumFractionDigits: 0, maximumFractionDigits: d});
+}
+function fmtFix(n, d) { return isNum(n) ? n.toLocaleString("pt-PT", {minimumFractionDigits: d, maximumFractionDigits: d}) : "—"; }
+const p2 = n => String(n).padStart(2, "0");
+function fmtData(s) {
+  if (!isNum(s)) return "—";
+  const d = new Date(s * 1000);
+  return `${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+}
+function fmtDia(s) { const d = new Date(s * 1000); return `${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${String(d.getFullYear()).slice(2)}`; }
+async function api(metodo, url, corpo) {
+  const o = {method: metodo, headers: {}};
+  if (corpo !== undefined) { o.headers["Content-Type"] = "application/json"; o.body = JSON.stringify(corpo); }
+  let r;
+  try { r = await fetch(url, o); } catch (e) { throw new Error("Sem ligação ao servidor local."); }
+  let j = null;
+  try { j = await r.json(); } catch (e) {}
+  if (!r.ok) throw new Error((j && j.erro) || ("Erro " + r.status));
+  return j;
+}
+const get = u => api("GET", u), post = (u, b) => api("POST", u, b === undefined ? {} : b);
+const dormir = ms => new Promise(r => setTimeout(r, ms));
+function msgErro(e) { return `<div class="erro">${esc(e && e.message ? e.message : e)}</div>`; }
+const GRUPOS = [["identificacao","Identificação"],["alta_tensao","Alta tensão"],["saude","Saúde e capacidade"],["celulas","Células"],["temperaturas","Temperaturas"],["contadores","Contadores"],["bateria_12v","Bateria de 12 V"]];
+const nomeGrupo = g => (GRUPOS.find(x => x[0] === g) || [0, g || "Outros"])[1];
+const duvidoso = c => /a testar|não confirmado/i.test(c || "");
+function badgeConf(c) { return duvidoso(c) ? `<span class="conf" title="${esc(c)}">por confirmar</span>` : ""; }
+function badgeAval(n) {
+  if (!n) return `<span class="badge b-nd">sem avaliação</span>`;
+  const t = {"bom":"Bom","atenção":"Atenção","problema":"Problema"}[n] || n;
+  return `<span class="badge b-${esc(n)}">${esc(t)}</span>`;
+}
+const VV = l => (l && l.valores && l.valores.valores) || {};
+const DD = l => (l && l.valores && l.valores.derivados) || {};
+const EE = l => (l && l.valores && l.valores.erros) || {};
+const MM = l => (l && l.valores && l.valores.modelo) || null;
+const num = x => isNum(x) ? x : null;
+function sohDe(l) { const v = VV(l), d = DD(l); const a = num(v.soh); return a != null ? a : num(d.soh_por_capacidade); }
+function deltaMv(l) {
+  const c = DD(l).cel_tensoes; if (!c || !isNum(c.delta)) return null;
+  return c.delta < 1 ? c.delta * 1000 : c.delta; /* V -> mV */
+}
+function tempsDe(l) {
+  const t = DD(l).cel_temperaturas, v = VV(l);
+  const mn = t && isNum(t.min) ? t.min : num(v.temp_min), mx = t && isNum(t.max) ? t.max : num(v.temp_max);
+  return [mn, mx];
+}
+function nivelDe(l) { const a = DD(l).avaliacao; return a && a.nivel || null; }
+
+/* ================= tarefas ================= */
+async function correrTarefa(tid, logEl, extra) {
+  let n = -1;
+  for (;;) {
+    let t;
+    try { t = await get("/api/tarefa/" + tid); } catch (e) { await dormir(800); continue; }
+    if (logEl) {
+      if (!logEl.isConnected) return null;
+      const m = t.mensagens || [];
+      if (m.length !== n) { logEl.textContent = m.join("\n"); logEl.scrollTop = logEl.scrollHeight; n = m.length; }
+      if (extra) extra(t);
+    }
+    if (t.estado !== "a_correr") return t;
+    await dormir(500);
+  }
+}
+
+/* ================= roteamento ================= */
+const app = $("#app");
+let estado = null;
+async function carregarEstado() { try { estado = await get("/api/estado"); } catch (e) { estado = estado || {simulador: false, perfis: []}; } return estado; }
+function rota() {
+  if (!location.hash || location.hash === "#") {
+    get("/api/veiculos").then(vs => location.replace(vs.length ? "#garagem" : "#ligar")).catch(() => location.replace("#ligar"));
+    return;
+  }
+  const h = location.hash.slice(1);
+  const [r, ...resto] = h.split("/");
+  const arg = decodeURIComponent(resto.join("/"));
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("ativo", a.dataset.r === r || ((r === "veiculo" || r === "leitura") && a.dataset.r === "garagem")));
+  window.scrollTo(0, 0);
+  const f = {garagem: pgGaragem, ligar: pgLigar, veiculos: pgVeiculos, veiculo: pgVeiculo, leitura: pgLeitura, descoberta: pgDescoberta, modelos: pgModelos}[r] || pgLigar;
+  Promise.resolve(f(arg)).catch(e => { app.innerHTML = msgErro(e); });
+}
+window.addEventListener("hashchange", rota);
+
+/* ================= 1. Ligar (assistente) ================= */
+const WZ = {ip: "", vin: "", ident: null, t0: 0, run: 0};
+const semHora = m => String(m || "").replace(/^\d\d:\d\d:\d\d\s+/, "");
+const spinner = t => `<div class="wz-spin"><i></i><div>${esc(t)}</div></div>`;
+function wzPassos(n) {
+  const nomes = ["Preparar", "Confirmar o carro", "Teste em curso", "Terminado"];
+  return `<div class="wz-steps">${nomes.map((x, i) => `<div class="${i + 1 < n ? "feito" : i + 1 === n ? "atual" : ""}"><b>${i + 1 < n ? "✓" : i + 1}</b><span>${x}</span></div>`).join("")}</div>`;
+}
+function wzMostra(n, corpo) { const w = $("#wz"); if (!w) return false; w.innerHTML = wzPassos(n) + `<div class="card wz-card">${corpo}</div>`; return true; }
+async function seguirTarefa(tid, tick, minha) {
+  for (;;) {
+    let t;
+    try { t = await get("/api/tarefa/" + tid); } catch (e) { await dormir(600); if (!$("#wz") || WZ.run !== minha) return null; continue; }
+    if (!$("#wz") || WZ.run !== minha) return null;
+    if (tick) tick(t);
+    if (t.estado !== "a_correr") return t;
+    await dormir(400);
+  }
+}
+async function pgLigar() {
+  WZ.run++;
+  app.innerHTML = `<h2>Ligar ao carro</h2><div id="wz"></div>`;
+  wzPasso1();
+}
+function wzPasso1(msg) {
+  WZ.run++;
+  wzMostra(1, `<h3>Antes de começar</h3>
+   <ul class="check wz-lista"><li>Ligue o cabo <b>ENET</b> ao carro (porta OBD) e ao computador.</li>
+    <li>Ligue a ignição: carregue em <b>START sem pisar o travão</b>.</li>
+    <li><b>Não carregue nem conduza</b> o carro durante o teste.</li></ul>
+   ${msg || ""}
+   <div class="row" style="margin-top:20px"><button class="pri grande" id="bProc">Procurar carro</button></div>
+   <div id="achados"></div>
+   <details style="margin-top:22px"><summary class="mut">Avançado: indicar o endereço IP à mão</summary>
+    <div class="row" style="margin-top:12px"><div class="campo"><label>Endereço IP</label><input id="ip" placeholder="ex.: 169.254.1.20" size="18"></div><button id="bIp">Usar este IP</button><button id="bSim">Usar simulador (teste)</button></div><div id="simEst" class="small mut"></div></details>`);
+  $("#bProc").onclick = procurar;
+  $("#bIp").onclick = () => { const ip = $("#ip").value.trim(); if (!ip) { $("#simEst").textContent = "Escreva um IP."; return; } wzPasso2(ip); };
+  $("#bSim").onclick = async () => { try { await post("/api/simulador"); wzPasso2("127.0.0.1"); } catch (e) { $("#simEst").textContent = e.message; } };
+  async function procurar() {
+    const minha = WZ.run, box = $("#achados"); $("#bProc").disabled = true;
+    box.innerHTML = spinner("A procurar o carro na rede…");
+    try {
+      const a = await get("/api/descobrir");
+      if (WZ.run !== minha || !$("#achados")) return;
+      $("#bProc").disabled = false;
+      if (!a.length) { box.innerHTML = `<div class="aviso"><b>Não encontrei nenhum carro.</b><ul style="margin:6px 0 0"><li>Confirme que o cabo ENET está bem encaixado nos dois lados.</li><li>Ligue a ignição (START sem travão) e espere uns 20 segundos.</li><li>O adaptador de rede do PC deve estar em IP automático ou 169.254.1.10.</li></ul><div style="margin-top:10px"><button id="bTent">Tentar de novo</button></div></div>`; $("#bTent").onclick = procurar; return; }
+      if (a.length === 1) { wzPasso2(a[0].ip); return; }
+      box.innerHTML = `<h3>Encontrei ${a.length} carros — escolha um</h3>` + a.map(x => `<div class="ach" data-ip="${esc(x.ip)}"><b class="mono">${esc(x.vin || "VIN desconhecido")}</b> &nbsp; <span class="mut">${esc(x.ip)}${x.simulador ? " · simulador" : ""}</span></div>`).join("");
+      box.querySelectorAll(".ach").forEach(d => d.onclick = () => wzPasso2(d.dataset.ip));
+    } catch (e) { if ($("#achados")) { $("#bProc").disabled = false; box.innerHTML = msgErro(e); } }
+  }
+}
+async function wzPasso2(ip) {
+  const minha = ++WZ.run; WZ.ip = ip;
+  wzMostra(2, spinner("A identificar o carro…") + `<div class="small mut" style="text-align:center">${esc(ip)}</div>`);
+  let t;
+  try { const r = await post("/api/identificar", {ip}); t = await seguirTarefa(r.tarefa, null, minha); }
+  catch (e) { return wzErro(e.message, 1); }
+  if (!t) return;
+  if (t.estado !== "feito") return wzErro(t.erro || "Não consegui identificar o carro.", 1);
+  const x = WZ.ident = t.resultado || {}; WZ.vin = x.vin;
+  const ms = x.modelos || [], prov = x.provaveis || [], opc = a => a.map(m => `<option ${m === x.modelo ? "selected" : ""}>${esc(m)}</option>`).join("");
+  wzMostra(2, `<div class="wz-id">
+   <div class="wz-car" id="wcar">${fotoCarro(x.foto)}</div>
+   <div class="wz-form">
+    <div class="mut small" style="font-weight:700;letter-spacing:.08em;text-transform:uppercase">Número de chassis (VIN)</div>
+    <div class="wz-vin">${esc(x.vin)}</div>
+    ${x.conhecido ? `<div class="chip-st bom" style="margin:6px 0 10px"><i></i>Carro já na garagem</div>` : `<div class="chip-st nd" style="margin:6px 0 10px"><i></i>Carro novo</div>`}
+    ${x.bateria_responde === false ? `<div class="aviso" style="margin:8px 0 14px"><b>O módulo da bateria não responde:</b> carregue em START sem pisar o travão.<div style="margin-top:8px"><button id="bVer">Verificar de novo</button></div></div>` : ""}
+    <div class="campo"><label>Modelo</label><select id="wmod">${x.modelo ? "" : `<option value="">(escolher…)</option>`}${opc(prov)}${prov.length ? `<optgroup label="Outros modelos">${opc(ms.filter(m => !prov.includes(m)))}</optgroup>` : opc(ms)}</select></div>
+    <div id="wavi">${x.aviso_modelo ? `<div class="aviso">${esc(x.aviso_modelo)}</div>` : ""}</div>
+    ${x.modelo ? "" : `<div class="small mut" style="margin:-4px 0 10px">Modelo não reconhecido — a ficha será calculada pelo carro. Pode escolher um modelo se souber.</div>`}
+    <div><div class="campo"><label>Alcunha</label><input id="walc" value="${esc(x.alcunha || "")}" size="16" placeholder="ex.: o meu iX3"></div>
+    <div class="campo"><label>Matrícula</label><input id="wmat" value="${esc(x.matricula || "")}" size="10" placeholder="AA-00-BB"></div>
+    <div class="campo"><label>Quilómetros (opcional)</label><input id="wkm" inputmode="numeric" size="12" placeholder="lido automaticamente"></div></div>
+    <div><label>Notas (opcional)</label><input id="wnot" style="width:100%" placeholder="ex.: carregado a 80 %, depois de 1 h parado"></div>
+    <div class="row" style="margin-top:20px"><button class="pri grande" id="bIni">Sim, é este carro — iniciar teste</button><button id="bNao">Não é este</button></div>
+    <div id="wmsg"></div></div></div>`);
+  if ($("#bVer")) $("#bVer").onclick = () => wzPasso2(ip);
+  $("#bNao").onclick = () => wzPasso1();
+  $("#wmod").onchange = async e => {
+    const m = (await modelosBD()).find(q => q.nome === e.target.value) || {};
+    if (!$("#wcar")) return;
+    if (!x.foto || x.foto.tipo === "modelo") $("#wcar").innerHTML = fotoCarro(m.foto ? {...m.foto, bmw: x.foto && x.foto.bmw} : x.foto);
+    $("#wavi").innerHTML = m.aviso ? `<div class="aviso">${esc(m.aviso)}</div>` : "";
+  };
+  $("#bIni").onclick = () => wzPasso3(ip, x);
+}
+async function wzPasso3(ip, x) {
+  const alc = $("#walc").value.trim(), mat = $("#wmat").value.trim().toUpperCase(), km = $("#wkm").value.replace(/\s/g, ""), notas = $("#wnot").value.trim(), mod = $("#wmod").value || null;
+  if (km && !/^\d+$/.test(km)) { $("#wmsg").innerHTML = `<div class="aviso">Os quilómetros têm de ser só números.</div>`; return; }
+  const guardar = async () => { const c = {alcunha: alc, matricula: mat}; if (mod && mod !== x.modelo) c.modelo = mod; if (alc || mat || c.modelo) await post("/api/veiculo/" + encodeURIComponent(x.vin), c); };
+  const minha = ++WZ.run; WZ.t0 = Date.now();
+  try { if (x.conhecido) await guardar(); } catch (e) { return wzErro(e.message, 2); }
+  wzMostra(3, `<div class="wz-run"><div id="wring">${gaugeSvg(0, "prog", {size: 190, sw: 16, rotulo: "concluído"})}</div>
+    <div style="flex:1;min-width:260px"><h3 style="margin:0 0 4px">Teste em curso</h3><div class="wz-passo" id="wpasso">A iniciar…</div>
+    <div class="prog" style="height:14px;margin:14px 0 8px"><div id="wbar" style="width:0;transition:width .35s"></div></div>
+    <div class="small mut"><span id="wpct">0</span> % · <span id="wtempo">0:00</span> decorridos</div>
+    <div class="aviso" style="margin-top:16px"><b>Não desligue o carro nem o cabo</b> até o teste terminar.</div>
+    <div class="row" style="margin-top:6px"><button id="bPar">Parar</button></div></div></div>
+    <details style="margin-top:18px"><summary>Detalhes</summary><div class="log" id="wlog"></div></details>`);
+  const tmr = setInterval(() => { const e = $("#wtempo"); if (!e) return clearInterval(tmr); const s = Math.round((Date.now() - WZ.t0) / 1000); e.textContent = Math.floor(s / 60) + ":" + p2(s % 60); }, 500);
+  let t;
+  try {
+    const r = await post("/api/ler", {ip, vin: x.vin, km: km || "", notas, perfil: null});
+    $("#bPar").onclick = () => post("/api/tarefa/" + r.tarefa + "/parar").catch(() => {});
+    t = await seguirTarefa(r.tarefa, tt => {
+      const m = tt.mensagens || [], p = Math.max(0, Math.min(100, tt.pct || 0));
+      $("#wpasso").textContent = semHora(m[m.length - 1]) || "A iniciar…";
+      $("#wbar").style.width = p + "%"; $("#wpct").textContent = fmt(p, 0);
+      $("#wring").innerHTML = gaugeSvg(p, "prog", {size: 190, sw: 16, rotulo: "concluído"});
+      const lg = $("#wlog"); lg.textContent = m.join("\n"); lg.scrollTop = lg.scrollHeight;
+    }, minha);
+  } catch (e) { clearInterval(tmr); return wzErro(e.message, 2); }
+  clearInterval(tmr);
+  if (!t) return;
+  if (t.estado !== "feito") return wzErro(t.erro || "O teste falhou.", 2);
+  const res = t.resultado, id = res && typeof res === "object" ? (res.id || res.leitura_id || res.leitura) : res;
+  if (id == null || !/^\d+$/.test(String(id))) return wzErro("O teste terminou mas não foi possível obter o relatório.", 1);
+  if (!x.conhecido) { try { await guardar(); } catch (e) {} }
+  wzPasso4(id);
+}
+async function wzPasso4(id) {
+  let l = null; try { l = await get("/api/leitura/" + id); } catch (e) {}
+  let resumo = "";
+  if (l) {
+    const d = DD(l), dm = deltaMv(l), soh = sohDe(l);
+    let ativas = 0, total = 0;
+    Object.values(l.dtcs || {}).forEach(a => { if (Array.isArray(a)) a.forEach(r => { total++; if ((typeof r[1] === "number" ? r[1] : parseInt(r[1], 10)) & 1) ativas++; }); });
+    resumo = `<div class="kpis" style="margin:22px 0 4px">${kpi("Saúde (SoH)", soh != null ? fmt(soh, 1) : "—", "%", "")}${kpi("Energia útil", num(d.kwh_liquido_atual) != null ? fmt(d.kwh_liquido_atual, 1) : "—", "kWh", "")}${kpi("Δ entre células", dm != null ? fmt(dm, 1) : "—", "mV", "")}${kpi("Avarias ativas", String(ativas), "", total ? total + " registo" + (total > 1 ? "s" : "") + " guardado" + (total > 1 ? "s" : "") : "nenhum registo")}</div>`;
+  }
+  wzMostra(4, `<div style="text-align:center;padding:10px 0 6px"><div class="wz-ok"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+   <h2 style="margin:14px 0 4px">Teste terminado — resultados guardados</h2><div class="mut">Leitura n.º ${esc(id)}</div></div>${resumo}
+   <div class="row" style="justify-content:center;margin-top:22px"><a class="btn pri grande" href="#leitura/${esc(id)}">Ver relatório</a><button class="grande" id="bImp">Imprimir / PDF</button><a class="btn grande" href="#garagem">Voltar à garagem</a></div>`);
+  $("#bImp").onclick = () => { location.hash = "#leitura/" + id; setTimeout(() => window.print(), 2500); };
+}
+function wzErro(msg, volta) {
+  wzMostra(volta, `<div class="erro" style="margin:0"><h3 style="margin:0 0 6px;color:#8e1f1a">Não foi possível continuar</h3>${esc(msg)}</div>
+   <div class="row" style="margin-top:18px"><button class="pri grande" id="bTen">Tentar de novo</button></div>`);
+  $("#bTen").onclick = () => (volta === 2 && WZ.ip) ? wzPasso2(WZ.ip) : wzPasso1();
+}
+
+/* ================= 2. Veículos ================= */
+async function pgVeiculos() {
+  app.innerHTML = `<h2>Veículos</h2><div id="vs"><span class="mut">A carregar…</span></div>`;
+  const [vs] = await Promise.all([get("/api/veiculos"), carregarEstado()]);
+  if (!vs.length) { $("#vs").innerHTML = `<div class="card">Ainda não há leituras. Vá a <a href="#ligar">Ligar</a> para fazer a primeira (pode usar o simulador).</div>`; return; }
+  const modelosDe = v => { const p = (estado.perfis || []).find(x => x.id === v.perfil); return p ? p.modelos : [...new Set([].concat(...(estado.perfis || []).map(x => x.modelos || [])))]; };
+  $("#vs").innerHTML = `<div class="grid">` + vs.map(v => {
+    const ms = modelosDe(v);
+    return `<div class="card" data-vin="${esc(v.vin)}">
+     <div class="row" style="justify-content:space-between"><b class="mono">${esc(v.vin)}</b><span class="av"></span></div>
+     <div style="margin:6px 0 8px">${v.modelo ? "" : `<div class="aviso" style="margin:4px 0">Modelo desconhecido — escolha o modelo abaixo para calcular kWh e SoH.</div>`}
+      <label>Modelo</label><select class="mod"><option value="">(modelo desconhecido)</option>${ms.map(m => `<option ${m === v.modelo ? "selected" : ""}>${esc(m)}</option>`).join("")}</select></div>
+     <div class="campo"><label>Alcunha</label><input class="alc" value="${esc(v.alcunha || "")}" size="14"></div>
+     <div class="campo"><label>Matrícula</label><input class="mat" value="${esc(v.matricula || "")}" size="9"></div>
+     <div class="small mut">${esc(v.n || 0)} leitura(s) · última: ${esc(fmtData(v.ultima))}</div>
+     <div class="kpis" style="grid-template-columns:1fr 1fr"><div class="kpi"><div class="l">SoH</div><div class="v soh">…</div></div><div class="kpi"><div class="l">SoC</div><div class="v soc">…</div></div></div>
+     <div class="row"><a class="btn pri" href="#veiculo/${encodeURIComponent(v.vin)}">Abrir</a><span class="gd small mut"></span></div></div>`;
+  }).join("") + `</div>`;
+  document.querySelectorAll("#vs .card").forEach(c => {
+    const vin = c.dataset.vin;
+    const salvar = async corpo => {
+      const g = c.querySelector(".gd");
+      try { await post("/api/veiculo/" + encodeURIComponent(vin), corpo); g.textContent = "Guardado."; if ("modelo" in corpo) setTimeout(() => { if ((location.hash || "") === "#veiculos") pgVeiculos(); }, 400); } catch (e) { g.textContent = e.message; }
+    };
+    c.querySelector(".alc").onchange = e => salvar({alcunha: e.target.value});
+    c.querySelector(".mat").onchange = e => salvar({matricula: e.target.value});
+    c.querySelector(".mod").onchange = e => { c.querySelector(".gd").textContent = "A recalcular histórico…"; salvar({modelo: e.target.value || null}); };
+    get("/api/veiculo/" + encodeURIComponent(vin) + "/leituras").then(ls => {
+      const ult = ls.slice().sort((a, b) => b.data - a.data)[0];
+      if (!ult) return;
+      const s = sohDe(ult), soc = num(VV(ult).soc);
+      c.querySelector(".soh").innerHTML = s != null ? fmt(s, 1) + `<span class="u">%</span>` : "—";
+      c.querySelector(".soc").innerHTML = soc != null ? fmt(soc, 0) + `<span class="u">%</span>` : "—";
+      c.querySelector(".av").innerHTML = badgeAval(nivelDe(ult));
+    }).catch(() => {});
+  });
+}
+/* ================= componentes visuais ================= */
+const COR_N = {"prog": "#1c69d4", "bom": "#16874a", "atenção": "#c27c00", "problema": "#d03a33", "nd": "#94a3b8"};
+const nvCls = n => n === "atenção" ? "atencao" : (n || "nd");
+/* f = {tipo, url, credito, pagina}: foto do próprio carro (dados/fotos/<VIN>) a imagem da BMW
+   (guardada no PC) ou a ilustrativa do modelo (com autor e licença, obrigatórios); sem foto, fica o
+   desenho. Com f.bmw, mostra a do modelo e troca-a pela da BMW se a internet a trouxer. */
+const CRED_BMW = "Imagem do modelo: configurador BMW · © BMW AG";
+async function trocarBmw(img) {
+  const u = img.dataset.bmw; if (!u) return;
+  delete img.dataset.bmw;
+  const n = new Image(); n.src = u;
+  try { await n.decode(); } catch (e) { return; }
+  img.classList.remove("fmod"); img.classList.add("fbmw"); img.src = u;
+  const c = img.parentNode && img.parentNode.querySelector(".credito"); if (c) c.textContent = CRED_BMW;
+}
+function fotoCarro(f) {
+  if (!f || !f.url) return carSvg();
+  const mod = f.tipo === "modelo", bmw = f.tipo === "bmw";
+  return `<span class="carro-wrap"><img class="carro-foto${mod ? " fmod" : bmw ? " fbmw" : ""}" src="${esc(f.url)}" alt=""${f.bmw ? ` data-bmw="${esc(f.bmw)}" onload="trocarBmw(this)"` : ""} onerror="const k=this.parentNode.querySelector('.credito');if(k)k.remove();this.parentNode.querySelector('.car-sub').style.display='';this.remove()"><span class="car-sub" style="display:none">${carSvg()}</span>${mod ? `<span class="credito">Foto ilustrativa do modelo · <a href="${esc(f.pagina)}" target="_blank" rel="noopener">${esc(f.credito)}</a></span>` : bmw ? `<span class="credito">${CRED_BMW}</span>` : ""}</span>`;
+}
+let MODELOS = null;
+async function modelosBD() { return MODELOS || (MODELOS = await get("/api/modelos")); }
+async function pgModelos() {
+  app.innerHTML = `<h2>BMW elétricos</h2><span class="mut">A carregar…</span>`;
+  const ms = await modelosBD(), k = (v, u) => isNum(v) ? fmt(v, 1) + " " + u : "—";
+  app.innerHTML = `<div class="sec-h"><h2 style="margin:0">BMW elétricos</h2><span class="sub">${ms.length} modelos · incluídos no programa</span></div>
+  <p class="mut" style="margin:0 0 16px">Valores de catálogo. Num modelo “por confirmar”, a ligação ao carro e os códigos da bateria ainda não foram testados.</p>
+  <div class="mod-cat">${ms.map(m => `<div class="card">${fotoCarro(m.foto)}
+   <h3 style="margin:12px 0 2px">${esc(m.nome)}</h3><div class="small mut">${esc([m.anos, m.geracao].filter(Boolean).join(" · "))}</div>
+   <table style="margin-top:8px"><tbody><tr><td>Energia útil</td><td class="n"><b>${k(m.kwh_liquido, "kWh")}</b></td></tr><tr><td>Energia bruta</td><td class="n">${k(m.kwh_bruto, "kWh")}</td></tr><tr><td>Tensão nominal</td><td class="n">${k(m.v_nominal, "V")}</td></tr><tr><td>Capacidade</td><td class="n">${k(m.ah_nominal, "Ah")}</td></tr></tbody></table>
+   ${m.aviso ? `<div class="aviso" style="margin:8px 0 0">${esc(m.aviso)}</div>` : ""}
+   <div class="small mut" style="margin-top:8px"><b>${esc(m.confianca)}</b> · ${esc(m.fonte)}</div></div>`).join("")}</div>`;
+}
+function carSvg() {
+  const roda = cx => {
+    let s = `<path d="M${cx - 35},114 A35,35 0 0 1 ${cx + 35},114 Z" fill="#1f242c"/><circle cx="${cx}" cy="116" r="29" fill="#15181e"/><circle cx="${cx}" cy="116" r="19.5" fill="#e9edf2" stroke="#b3bcc9" stroke-width="1.5"/>`;
+    for (let k = 0; k < 5; k++) { const a = k * 72 * Math.PI / 180 - Math.PI / 2; s += `<line x1="${cx}" y1="116" x2="${(cx + 18.5 * Math.cos(a)).toFixed(1)}" y2="${(116 + 18.5 * Math.sin(a)).toFixed(1)}" stroke="#a3adbb" stroke-width="3.8" stroke-linecap="round"/>`; }
+    return s + `<circle cx="${cx}" cy="116" r="5.2" fill="#d3dae3" stroke="#a3adbb"/>`;
+  };
+  return `<svg class="car" viewBox="0 0 404 156" role="img" aria-label="Ilustração de um SUV elétrico compacto">
+  <ellipse cx="202" cy="146" rx="178" ry="5" fill="rgba(20,32,46,.14)"/>
+  <path d="M28,108 L28,66 C28,64 29,62 30,60 C36,44 54,24 92,19 L232,19 C268,21 292,44 312,66 L356,74 C372,78 380,90 380,102 L380,108 C380,112 377,114 372,114 L36,114 C31,114 28,112 28,108 Z" fill="#fff" stroke="#b3bcc9" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M30,102 L378,102 L378,108 C378,112 376,113 372,113 L36,113 C32,113 30,112 30,108 Z" fill="#e3e7ee"/>
+  <path d="M50,62 C58,42 72,30 98,27 L186,27 L186,64 Z" fill="#29303c"/>
+  <path d="M194,27 L234,27 C260,29 282,46 300,64 L194,64 Z" fill="#29303c"/>
+  <path d="M62,56 C68,45 80,37 98,34" stroke="#4a5568" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M206,34 L230,34 C244,36 258,44 270,56" stroke="#4a5568" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M34,70 C150,66 260,66 354,74" stroke="#d3d9e2" stroke-width="1.4" fill="none"/>
+  <path d="M190,64 L190,100 M122,66 L122,100 M262,64 L262,100" stroke="#d3d9e2" stroke-width="1.4" fill="none"/>
+  <rect x="166" y="76" width="17" height="3.2" rx="1.6" fill="#c3cad5"/><rect x="198" y="76" width="17" height="3.2" rx="1.6" fill="#c3cad5"/>
+  <path d="M300,62 L316,66 L314,74 L300,72 Z" fill="#e9edf2" stroke="#b3bcc9"/>
+  <path d="M352,78 L378,83 L378,90 L350,86 Z" fill="#e4edf8" stroke="#b3bcc9"/>
+  <path d="M28,64 L35,62 L35,84 L28,86 Z" fill="#c9423d"/>
+  ${roda(104)}${roda(306)}</svg>`;
+}
+function placa(m, g) {
+  if (!m) return "";
+  return `<span class="placa${g ? " g" : ""}" title="Matrícula"><span class="placa-ue"><i></i>P</span><span class="placa-n">${esc(String(m).toUpperCase())}</span></span>`;
+}
+function gaugeSvg(pct, nivel, o) {
+  o = o || {};
+  const S = o.size || 170, sw = o.sw || 15, r = (S - sw) / 2, c = 2 * Math.PI * r, h = S / 2;
+  const p = isNum(pct) ? Math.max(0, Math.min(100, pct)) : 0, cor = COR_N[nivel] || COR_N.nd;
+  return `<svg class="gauge" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" role="img" aria-label="${esc((o.rotulo || "SoH") + " " + fmt(pct, 1) + " %")}">
+   <circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="#e8ecf2" stroke-width="${sw}"/>
+   <circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="${cor}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(c * p / 100).toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 ${h} ${h})"/>
+   <text x="${h}" y="${h + S * .06}" text-anchor="middle" style="font:700 ${Math.round(S * .21)}px system-ui,sans-serif;fill:#14202e;letter-spacing:-.02em">${isNum(pct) ? esc(fmt(pct, 1)) + `<tspan style="font-size:${Math.round(S * .1)}px;fill:#64748b;font-weight:600"> %</tspan>` : "—"}</text>
+   <text x="${h}" y="${h + S * .22}" text-anchor="middle" style="font:600 ${Math.max(10, Math.round(S * .075))}px system-ui,sans-serif;fill:#64748b;letter-spacing:.08em">${esc((o.rotulo || "SOH").toUpperCase())}</text></svg>`;
+}
+function chipEstado(n) {
+  const t = {"bom": "Bom estado", "atenção": "Atenção", "problema": "Problema"}[n] || "Sem avaliação";
+  return `<span class="chip-st ${nvCls(n || "nd")}"><i></i>${t}</span>`;
+}
+const kmDe = l => { if (!l) return null; if (isNum(l.km)) return l.km; return num(VV(l).km); };
+
+/* ================= 2. Garagem ================= */
+async function pgGaragem() {
+  app.innerHTML = `<h2>Garagem</h2><span class="mut">A carregar…</span>`;
+  const [vs] = await Promise.all([get("/api/veiculos"), carregarEstado()]);
+  if (!vs.length) {
+    app.innerHTML = `<h2>Garagem</h2><div class="card vazio">${carSvg()}<h3>A garagem está vazia</h3><p class="mut">Ainda não há leituras. Ligue o cabo ENET e faça a primeira leitura da bateria.</p><a class="btn pri" href="#ligar">Ligar ao carro</a></div>`;
+    return;
+  }
+  const ult = await Promise.all(vs.map(v => get("/api/veiculo/" + encodeURIComponent(v.vin) + "/leituras").then(ls => ls.slice().sort((a, b) => b.data - a.data)[0] || null).catch(() => null)));
+  const modelosDe = v => { const p = (estado.perfis || []).find(x => x.id === v.perfil); return p ? p.modelos || [] : [...new Set([].concat(...(estado.perfis || []).map(x => x.modelos || [])))]; };
+  app.innerHTML = `<div class="sec-h"><h2 style="margin:0">Garagem</h2><span class="sub">${vs.length} veículo${vs.length > 1 ? "s" : ""}</span></div>` + vs.map((v, i) => {
+    const l = ult[i], d = l ? DD(l) : {}, m = l ? MM(l) : null, soh = l ? sohDe(l) : null, nivel = l ? nivelDe(l) : null;
+    const kl = d.kwh_liquido_atual, nl = m && m.kwh_liquido, v12 = l ? num(VV(l).b12_tensao) : null, km = kmDe(l);
+    const ms = modelosDe(v);
+    return `<div class="card gar" data-vin="${esc(v.vin)}">
+     <div class="gar-l">${fotoCarro(v.foto)}${placa(v.matricula, true) || `<span class="mut small">Sem matrícula</span>`}</div>
+     <div class="gar-r">
+      <div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div><div class="gar-nome">${esc(v.alcunha || v.modelo || "Veículo")}</div><div class="gar-mod">${esc(v.modelo || "Modelo desconhecido")}</div><div class="gar-vin">${esc(v.vin)}</div></div>${l ? chipEstado(nivel) : ""}</div>
+      ${l ? `<div class="gar-met"><div><div class="gar-km">${km != null ? fmt(km, 0) : "—"}<small>km</small></div><div class="gar-sub">Última leitura: ${esc(fmtData(l.data))} · ${esc(v.n || 1)} leitura${(v.n || 1) > 1 ? "s" : ""}</div></div>
+        <div class="row" style="gap:16px;justify-content:flex-end;flex-wrap:nowrap">${gaugeSvg(soh, nivel, {size: 118, sw: 11})}</div></div>
+       <div class="gar-linhas"><div><div class="l">Energia útil</div><div class="v">${isNum(kl) ? "≈ " + fmt(kl, 1) + (isNum(nl) ? " de " + fmt(nl, 0) : "") + " kWh" : "—"}</div></div>
+        <div><div class="l">Bateria de 12 V</div><div class="v">${v12 != null ? fmtFix(v12, 2) + " V" : "—"}</div></div></div>` : `<div class="aviso">Sem leituras para este veículo.</div>`}
+      ${v.modelo ? "" : `<div class="aviso" style="margin:0">Modelo desconhecido — edite o veículo para escolher o modelo e calcular kWh e SoH.</div>`}
+      <div class="gar-ac"><a class="btn pri" href="#ligar">Ler agora</a>${l ? `<a class="btn" href="#leitura/${esc(l.id)}">Último relatório</a>` : ""}<a class="btn" href="#veiculo/${encodeURIComponent(v.vin)}">Histórico</a><button class="gb-ed" style="margin-left:auto">Editar</button></div>
+      <div class="gar-ed"><div class="campo"><label>Alcunha</label><input class="alc" value="${esc(v.alcunha || "")}" size="16"></div><div class="campo"><label>Matrícula</label><input class="mat" value="${esc(v.matricula || "")}" size="10"></div>
+       <div class="campo"><label>Modelo</label><select class="mod"><option value="">(modelo desconhecido)</option>${ms.map(x => `<option ${x === v.modelo ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></div>
+       <div class="campo cp-cor" style="display:none"><label>Cor na imagem</label><select class="cor"></select></div>
+       <div class="campo"><label>Foto do seu carro</label><input class="ft" type="file" accept="image/jpeg,image/png,image/webp">${v.foto && v.foto.tipo === "propria" ? ` <button class="perigo peq gb-ft">Usar a foto do modelo</button>` : ""}</div>
+       <div class="row" style="margin-bottom:10px"><button class="pri gb-sv">Guardar</button><span class="small mut gd"></span></div></div>
+     </div></div>`;
+  }).join("");
+  document.querySelectorAll(".gar").forEach(c => {
+    const vin = c.dataset.vin, ed = c.querySelector(".gar-ed"), g = c.querySelector(".gd");
+    c.querySelector(".gb-ed").onclick = async () => {
+      ed.classList.toggle("on");
+      const v = vs.find(x => x.vin === vin) || {}, s = c.querySelector(".cor");
+      if (!ed.classList.contains("on") || s.options.length || (v.foto && v.foto.tipo === "propria")) return;
+      const cs = await get("/api/cores/" + encodeURIComponent(vin)).catch(() => []);
+      if (!cs.length || s.options.length) return;
+      s.innerHTML = `<option value="">(cor de catálogo)</option>` + cs.map(q => `<option value="${esc(q.codigo)}" ${q.codigo === v.cor ? "selected" : ""}>${esc(q.nome)}</option>`).join("");
+      c.querySelector(".cp-cor").style.display = "";
+    };
+    const urlF = "/api/foto/" + encodeURIComponent(vin);
+    if (c.querySelector(".gb-ft")) c.querySelector(".gb-ft").onclick = async () => {
+      if (!confirm("Apagar a foto deste carro e usar a do modelo?")) return;
+      try { await api("DELETE", urlF); await pgGaragem(); } catch (e) { g.textContent = e.message; }
+    };
+    c.querySelector(".gb-sv").onclick = async () => {
+      const ft = c.querySelector(".ft").files[0];
+      if (ft) try {
+        const r = await fetch(urlF, {method: "POST", body: ft});
+        if (!r.ok) throw new Error((await r.json()).erro);
+      } catch (e) { g.textContent = "Foto: " + e.message; return; }
+      const corpo = {alcunha: c.querySelector(".alc").value.trim(), matricula: c.querySelector(".mat").value.trim().toUpperCase()};
+      const v0 = vs.find(x => x.vin === vin) || {}, mn = c.querySelector(".mod").value || null;
+      if (c.querySelector(".cor").options.length) corpo.cor = c.querySelector(".cor").value || null;
+      if (mn !== (v0.modelo || null)) { corpo.modelo = mn; g.textContent = "A guardar e recalcular histórico…"; } else g.textContent = "A guardar…";
+      try { await post("/api/veiculo/" + encodeURIComponent(vin), corpo); await pgGaragem(); } catch (e) { g.textContent = e.message; }
+    };
+  });
+}
+
+/* ================= gráficos SVG ================= */
+function graficoLinhas(pts, o) {
+  pts = pts.filter(p => isNum(p.x) && isNum(p.y)).sort((a, b) => a.x - b.x);
+  if (!pts.length) return `<div class="mut small">Sem dados para este gráfico.</div>`;
+  const W = 640, H = 240, L = 54, R = 22, T = 18, B = 36, cor = o.cor || "#1c69d4";
+  let x0 = pts[0].x, x1 = pts[pts.length - 1].x; if (x0 === x1) { x0 -= 1; x1 += 1; }
+  let y0 = Math.min(...pts.map(p => p.y)), y1 = Math.max(...pts.map(p => p.y));
+  if (isNum(o.ymin)) y0 = Math.min(y0, o.ymin);
+  if (isNum(o.ymax)) y1 = Math.max(y1, o.ymax);
+  if (y0 === y1) { y0 -= 1; y1 += 1; } else { const m = (y1 - y0) * .15; y0 -= m; y1 += m; }
+  const X = x => L + (x - x0) / (x1 - x0) * (W - L - R), Y = y => T + (1 - (y - y0) / (y1 - y0)) * (H - T - B);
+  const dec = o.dec == null ? 1 : o.dec;
+  let s = `<svg class="graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.titulo)}">`;
+  for (let i = 0; i <= 4; i++) {
+    const v = y0 + (y1 - y0) * i / 4, y = Y(v);
+    s += `<line x1="${L}" x2="${W - R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#edf0f4"/><text x="${L - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${esc(fmt(v, dec))}</text>`;
+  }
+  const curto = !o.xkm && (x1 - x0) < 172800, vistos = new Set();
+  for (let i = 0; i <= 4; i++) {
+    const v = x0 + (x1 - x0) * i / 4, x = X(v);
+    const t = o.xkm ? fmt(v, 0) : curto ? (d => p2(d.getHours()) + ":" + p2(d.getMinutes()))(new Date(v * 1000)) : fmtDia(v);
+    if (vistos.has(t)) continue; vistos.add(t);
+    s += `<text x="${x.toFixed(1)}" y="${H - 16}" text-anchor="${i === 0 ? "start" : i === 4 ? "end" : "middle"}">${esc(t)}</text>`;
+  }
+  s += `<text x="${W - R}" y="${H - 3}" text-anchor="end" style="font-size:10px">${o.xkm ? "km" : curto ? "hora de " + fmtDia(x0 + (x1 - x0) / 2) : "data"}</text>`;
+  const xy = pts.map(p => X(p.x).toFixed(1) + "," + Y(p.y).toFixed(1));
+  if (pts.length > 1) s += `<polygon points="${xy.join(" ")} ${X(pts[pts.length - 1].x).toFixed(1)},${H - B} ${X(pts[0].x).toFixed(1)},${H - B}" fill="${cor}" opacity=".08"/>`;
+  s += `<polyline fill="none" stroke="${cor}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="${xy.join(" ")}"/>`;
+  s += pts.map(p => `<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="5" fill="#fff" stroke="${cor}" stroke-width="2.6"><title>${esc((o.xkm ? fmt(p.x, 0) + " km" : fmtData(p.x)) + " — " + fmt(p.y, o.dec == null ? 2 : o.dec) + " " + (o.unid || ""))}</title></circle>`).join("");
+  const u = pts[pts.length - 1];
+  s += `<text x="${Math.min(X(u.x), W - R - 2).toFixed(1)}" y="${(Y(u.y) - 12).toFixed(1)}" text-anchor="end" style="font:700 12px system-ui;fill:#14202e">${esc(fmt(u.y, dec))} ${esc(o.unid || "")}</text>`;
+  return s + `</svg>`;
+}
+
+/* ================= 3. Página do veículo ================= */
+async function pgVeiculo(vin) {
+  app.innerHTML = `<h2>Histórico do veículo</h2><div id="vp"><span class="mut">A carregar…</span></div>`;
+  const [vs, ls0] = await Promise.all([get("/api/veiculos"), get("/api/veiculo/" + encodeURIComponent(vin) + "/leituras")]);
+  const v = vs.find(x => x.vin === vin) || {};
+  const ls = ls0.slice().sort((a, b) => a.data - b.data);
+  if (!ls.length) { $("#vp").innerHTML = `<div class="card">Sem leituras. <a href="#garagem">Voltar à garagem</a></div>`; return; }
+  const ult = ls[ls.length - 1], kmOk = ls.filter(l => isNum(l.km)).length >= 2;
+  const g = (tit, f, o) => {
+    const dados = ls.map(l => ({x: o.xkm ? l.km : l.data, y: f(l)})).filter(p => isNum(p.x) && isNum(p.y));
+    return `<div class="card" style="margin:0"><div class="graf-t">${esc(tit)}</div>${graficoLinhas(dados, Object.assign({titulo: tit}, o))}</div>`;
+  };
+  const sohs = ls.map(l => ({l, s: sohDe(l)})).filter(p => p.s != null);
+  let stats = `<div class="kpi"><div class="l">Leituras</div><div class="v">${ls.length}</div></div>`;
+  if (sohs.length) {
+    const a = sohs[0], b = sohs[sohs.length - 1];
+    stats += `<div class="kpi"><div class="l">SoH primeira → última</div><div class="v">${fmt(a.s, 1)} → ${fmt(b.s, 1)}<span class="u">%</span></div></div>`;
+    if (sohs.length > 1 && isNum(a.l.km) && isNum(b.l.km) && b.l.km > a.l.km)
+      stats += `<div class="kpi"><div class="l">Perda por 10 000 km</div><div class="v">${fmt((a.s - b.s) / (b.l.km - a.l.km) * 10000, 2)}<span class="u">pp</span></div><div class="s">entre ${fmt(a.l.km, 0)} e ${fmt(b.l.km, 0)} km</div></div>`;
+    else if (sohs.length > 1) stats += `<div class="kpi"><div class="l">Perda por 10 000 km</div><div class="v">—</div><div class="s">faltam km nas leituras</div></div>`;
+  }
+  const linhas = ls.slice().reverse().map(l => {
+    const [tn, tx] = tempsDe(l), dm = deltaMv(l), v12 = num(VV(l).b12_tensao);
+    return `<tr class="clicavel" data-id="${esc(l.id)}"><td>${esc(fmtData(l.data))}</td><td class="n">${l.km != null ? fmt(l.km, 0) : "—"}</td><td class="n">${fmt(sohDe(l), 1)}</td><td class="n">${fmt(num(VV(l).soc), 1)}</td><td class="n">${dm != null ? fmt(dm, 0) : "—"}</td><td class="n">${tn != null || tx != null ? fmt(tn, 0) + " / " + fmt(tx, 0) : "—"}</td><td class="n">${fmt(v12, 2)}</td><td>${badgeAval(nivelDe(l))}</td><td><button class="perigo del peq" data-id="${esc(l.id)}">Apagar</button></td></tr>`;
+  }).join("");
+  const nv = nivelDe(ult);
+  $("#vp").innerHTML = `
+   <div class="card hv">
+    <div class="hv-car">${fotoCarro(v.foto)}${placa(v.matricula, true)}</div>
+    <div><div class="hero-nome">${esc(v.alcunha || v.modelo || "Veículo")}</div><div class="hero-mod">${esc(v.modelo || "modelo desconhecido")}</div><div class="hero-vin">${esc(vin)}</div>
+     <div class="hero-meta"><div><div class="l">Quilómetros</div><div class="v">${kmDe(ult) != null ? fmt(kmDe(ult), 0) + " km" : "—"}</div></div><div><div class="l">Última leitura</div><div class="v">${esc(fmtData(ult.data))}</div></div></div>
+     <div class="row noprint" style="margin-top:16px"><a class="btn" href="#garagem">← Garagem</a><a class="btn" href="#leitura/${esc(ult.id)}">Último relatório</a><a class="btn" href="/api/exportar/${encodeURIComponent(vin)}.csv">Exportar CSV</a></div></div>
+    <div class="hero-g">${gaugeSvg(sohDe(ult), nv, {size: 140, sw: 13})}${chipEstado(nv)}</div></div>
+   <div class="kpis" style="margin-bottom:22px">${stats}</div>
+   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));margin-bottom:22px">
+    ${g("SoH ao longo do tempo (%)", sohDe, {unid: "%", dec: 1})}
+    ${kmOk ? g("SoH por quilometragem (%)", sohDe, {unid: "%", dec: 1, xkm: true}) : ""}
+    ${g("Diferença entre células (mV)", deltaMv, {unid: "mV", dec: 0, cor: "#d98a00", ymin: 0})}
+    ${g("Tensão da bateria de 12 V (V)", l => num(VV(l).b12_tensao), {unid: "V", dec: 2, cor: "#16874a"})}
+    ${g("Energia útil estimada (kWh)", l => num(DD(l).kwh_liquido_atual), {unid: "kWh", dec: 1, cor: "#7a4fd1"})}
+   </div>
+   <div class="card tw longo"><div class="sec-h"><h3>Leituras</h3><span class="sub">clique numa linha para abrir o relatório</span></div><table><thead><tr><th>Data</th><th class="n">km</th><th class="n">SoH %</th><th class="n">Carga %</th><th class="n">Δ célula mV</th><th class="n">Temp. °C (mín/máx)</th><th class="n">12 V (V)</th><th>Avaliação</th><th></th></tr></thead><tbody>${linhas}</tbody></table></div>`;
+  document.querySelectorAll("#vp tr.clicavel").forEach(tr => tr.onclick = e => { if (e.target.closest("button")) return; location.hash = "#leitura/" + tr.dataset.id; });
+  document.querySelectorAll("#vp .del").forEach(b => b.onclick = async () => {
+    if (!confirm("Apagar esta leitura? Não é possível desfazer.")) return;
+    try { await api("DELETE", "/api/leitura/" + b.dataset.id); pgVeiculo(vin); } catch (e) { alert(e.message); }
+  });
+}
+
+/* ================= 4. Relatório ================= */
+function valTxt(x, it) {
+  if (x == null) return "—";
+  if (Array.isArray(x)) return x.length > 8 ? `${x.length} valores` : x.map(a => isNum(a) ? fmt(a, 3) : esc(a)).join("; ");
+  if (typeof x === "number") {
+    const dec = it && isNum(it.fator) && it.fator > 0 && it.fator < 1 ? Math.min(3, Math.max(0, Math.ceil(-Math.log10(it.fator)))) : 2;
+    return fmt(x, dec);
+  }
+  if (typeof x === "object") return esc(JSON.stringify(x));
+  return esc(x);
+}
+function kpi(l, v, u, s, conf) { return `<div class="kpi"><div class="l">${esc(l)}${badgeConf(conf)}</div><div class="v">${v}${u ? `<span class="u">${esc(u)}</span>` : ""}</div>${s ? `<div class="s">${esc(s)}</div>` : ""}</div>`; }
+const sg = (x, d) => !isNum(x) ? "—" : (x > 0 ? "+" : x < 0 ? "−" : "") + fmtFix(Math.abs(x), d);
+const media = a => { const v = a.filter(isNum); return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; };
+function mbArr(a) { return Array.isArray(a) ? a.map(x => isNum(x) ? x : null) : []; }
+function mbPassos(arr) {
+  const vs = arr.filter(isNum); if (!vs.length) return {k: arr.map(() => null), min: null, max: null};
+  const mn = Math.min(...vs), mx = Math.max(...vs), r = mx - mn;
+  return {k: arr.map(x => x == null ? null : (r === 0 ? 0 : Math.min(4, Math.floor((x - mn) / r * 5)))), min: mn, max: mx};
+}
+function analiseHtml(l) {
+  const a = (((l || {}).valores || {}).derivados || {}).analise;
+  if (!Array.isArray(a) || !a.length) return "";
+  const lab = {ok: "OK", atencao: "A vigiar", problema: "Problema", info: "Nota"};
+  const card = x => { const n = lab[x.nivel] ? x.nivel : "ok";
+    return `<div class="an ${n}"><div class="t"><b>${esc(x.titulo)}</b><em>${lab[n]}</em></div><p>${esc(x.texto)}</p></div>`; };
+  const av = a.filter(x => x.nivel !== "info"), nt = a.filter(x => x.nivel === "info");
+  return `<div class="card analise pb longo"><div class="sec-h"><h3>Análise</h3><span class="sub">interpretação automática desta leitura</span></div><div class="an-grid">${av.map(card).join("")}</div></div>`
+    + (nt.length ? `<div class="card analise longo"><div class="sec-h"><h3>Notas técnicas</h3><span class="sub">para perceber os números</span></div><div class="an-grid">${nt.map(card).join("")}</div></div>` : "");
+}
+
+/* ---- barra de energia ---- */
+function barraEnergia(d, m) {
+  const nb = m && num(m.kwh_bruto), nl = m && num(m.kwh_liquido), ba = num(d.kwh_bruto_atual), la = num(d.kwh_liquido_atual);
+  if (nb == null || ba == null || la == null) return "";
+  const res = Math.max(0, ba - la), perd = Math.max(0, nb - ba), p = x => (x / nb * 100);
+  const seg = (c, x, t) => x > 0 ? `<div class="${c}" style="width:${p(x).toFixed(2)}%" title="${esc(t)}">${p(x) > 7 ? esc(fmt(x, 1)) + " kWh" : ""}</div>` : "";
+  return `<div class="card"><div class="sec-h"><h3>Energia da bateria</h3><span class="sub">${esc(fmt(nb, 0))} kWh brutos de origem</span></div>
+   <div class="ebar" role="img" aria-label="Energia útil ${esc(fmt(la, 1))} kWh, reserva ${esc(fmt(res, 1))} kWh, perdida ${esc(fmt(perd, 1))} kWh">${seg("eu", la, "Útil agora")}${seg("er", res, "Reserva")}${seg("ep", perd, "Perdida")}</div>
+   <div class="eleg"><div><i class="eu"></i><div><b>${esc(fmt(la, 1))} kWh · ${esc(fmt(p(la), 1))} %</b>Energia útil agora<br><span>de ${nl != null ? esc(fmt(nl, 0)) : "—"} kWh úteis de origem${num(d.kwh_liquido_perdido) != null ? " (perdeu " + esc(fmt(d.kwh_liquido_perdido, 1)) + ")" : ""}</span></div></div>
+    <div><i class="er"></i><div><b>${esc(fmt(res, 1))} kWh · ${esc(fmt(p(res), 1))} %</b>Reserva protegida pela BMW<br><span>baixo e cima, fora do alcance do condutor</span></div></div>
+    <div><i class="ep"></i><div><b>${esc(fmt(perd, 1))} kWh · ${esc(fmt(p(perd), 1))} %</b>Capacidade perdida (desgaste)<br><span>energia bruta atual ${esc(fmt(ba, 1))} de ${esc(fmt(nb, 0))} kWh</span></div></div></div></div>`;
+}
+
+/* ---- histogramas ---- */
+function histo(arr, o) {
+  const vs = arr.filter(isNum); if (!vs.length) return "";
+  const mn = Math.min(...vs), mx = Math.max(...vs), nb = o.bins || 10, rng = mx - mn, cnt = Array(nb).fill(0);
+  vs.forEach(x => { cnt[rng === 0 ? Math.floor(nb / 2) : Math.min(nb - 1, Math.floor((x - mn) / rng * nb))]++; });
+  const mean = media(vs), W = 440, H = 214, L = 40, R = 14, T = 30, B = 44, cm = Math.max(...cnt), bw = (W - L - R) / nb, ih = H - T - B;
+  const X = x => L + (rng === 0 ? .5 : (x - mn) / rng) * (W - L - R), Y = c => T + (1 - c / cm) * ih;
+  let s = `<svg class="graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.titulo)}">`;
+  [0, Math.round(cm / 2), cm].filter((x, i, a) => a.indexOf(x) === i).forEach(c => { s += `<line x1="${L}" x2="${W - R}" y1="${Y(c).toFixed(1)}" y2="${Y(c).toFixed(1)}" stroke="#edf0f4"/><text x="${L - 6}" y="${(Y(c) + 4).toFixed(1)}" text-anchor="end">${c}</text>`; });
+  cnt.forEach((c, b) => {
+    if (!c) return;
+    const a = mn + rng * b / nb, z = mn + rng * (b + 1) / nb;
+    s += `<rect x="${(L + b * bw + 2).toFixed(1)}" y="${Y(c).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${(T + ih - Y(c)).toFixed(1)}" rx="3" fill="#6b9fdc"><title>${esc(o.f(a) + " – " + o.f(z) + " " + o.u + ": " + c + " célula" + (c > 1 ? "s" : ""))}</title></rect>`;
+  });
+  s += `<line x1="${L}" x2="${W - R}" y1="${T + ih}" y2="${T + ih}" stroke="#b9c2cf"/>`;
+  [[mn, "start"], [mn + rng / 2, "middle"], [mx, "end"]].forEach(([x, a], i) => { if (rng === 0 && i !== 1) return; s += `<text x="${(i === 0 ? L : i === 2 ? W - R : X(x)).toFixed(1)}" y="${H - 22}" text-anchor="${a}">${esc(o.f(x))}</text>`; });
+  s += `<text x="${W - R}" y="${H - 6}" text-anchor="end" style="font-size:10px">${esc(o.u)} · nº de células por classe</text>`;
+  const xm = X(mean);
+  s += `<line x1="${xm.toFixed(1)}" x2="${xm.toFixed(1)}" y1="${T - 8}" y2="${T + ih}" stroke="#14202e" stroke-width="1.6" stroke-dasharray="5 3"/><text x="${Math.min(Math.max(xm, L + 50), W - R - 50).toFixed(1)}" y="${T - 13}" text-anchor="middle" style="font:700 11.5px system-ui;fill:#14202e">média ${esc(o.f(mean))} ${esc(o.u)}</text>`;
+  return s + `</svg>`;
+}
+
+/* ---- mapa da bateria ---- */
+const MODS = [10, 10, 10, 10, 10, 10, 10, 8, 8, 8];
+const MB = {}, TB = {col: "n", dir: 1};
+const MB_MODOS = {t: ["Tensão", "V", 3], s: ["Saúde", "%", 2], c: ["Carga", "%", 2]};
+const ESC_AZ = ["#deebf9", "#a9c8ec", "#6b9fdc", "#2f6fba", "#123f7a"];
+function prepararPack(l) {
+  const v = VV(l), d = DD(l), m = MM(l) || {};
+  for (const k in MB) delete MB[k];  // senão um carro sem células mostrava as do carro visto antes
+  if (!Array.isArray(v.cel_tensoes) || !v.cel_tensoes.length) return false;
+  const n = v.cel_tensoes.length, pad = a => Array.from({length: n}, (_, i) => Array.isArray(a) && isNum(a[i]) ? a[i] : null);
+  const dados = {t: pad(v.cel_tensoes), s: pad(v.cel_soh), c: pad(v.cel_soc)};
+  const modsoh = mbArr(v.mod_soh), nm = modsoh.filter(isNum).length || num(m.modulos) || 1;
+  let sizes = MODS.reduce((a, b) => a + b, 0) === n && nm === MODS.length ? MODS.slice() : Array.from({length: nm}, (_, i) => Math.floor(n / nm) + (i < n % nm ? 1 : 0));
+  const modOf = []; sizes.forEach((sz, mi) => { for (let j = 0; j < sz; j++) modOf.push(mi); });
+  const st = {}, mean = {};
+  for (const m in dados) { st[m] = mbPassos(dados[m]); mean[m] = media(dados[m]); }
+  const sv = dados.s.filter(isNum), imin = sv.length ? dados.s.indexOf(Math.min(...sv)) : -1, imax = sv.length ? dados.s.indexOf(Math.max(...sv)) : -1;
+  const fr = new Set((Array.isArray(d.cel_soh_fracas) ? d.cel_soh_fracas : []).map(f => Number(f && f.celula) - 1).filter(x => x >= 0));
+  const temps = mbArr(v.cel_temperaturas);
+  const rows = dados.t.map((x, i) => ({n: i + 1, mod: modOf[i] + 1, v: x, dv: isNum(x) && mean.t != null ? (x - mean.t) * 1000 : null, s: dados.s[i], ds: isNum(dados.s[i]) && mean.s != null ? dados.s[i] - mean.s : null, c: dados.c[i],
+    f: i === imin ? 0 : fr.has(i) ? 1 : i === imax ? 3 : 2}));
+  Object.assign(MB, {dados, n, sizes, modOf, st, mean, imin, imax, fr, temps, ts: mbPassos(temps), modsoh, rows, modT: k => Math.floor(k * sizes.length / temps.length)});
+  return true;
+}
+const FLAG = [["fl-min", "Mais fraca"], ["fl-fr", "Fraca"], ["fl-n", "Normal"], ["fl-max", "Mais forte"]];
+/* carros que não dizem a tensão de cada célula (i3 antigo): mapa por módulos */
+function mapaModulos(l, itemDe) {
+  const v = VV(l), d = DD(l), m = MM(l) || {}, cap = mbArr(v.mod_soh), t = mbArr(v.cel_temperaturas), c = d.cel_tensoes || {};
+  const nm = num(m.modulos) || cap.length;
+  if (!nm || !(cap.some(isNum) || t.some(isNum) || isNum(c.min))) return "";
+  const val = cap.filter(isNum), mn = val.length ? Math.min(...val) : null, mx = val.length ? Math.max(...val) : null;
+  const cor = x => !isNum(x) ? "#eef1f5" : ESC_AZ[mx === mn ? 2 : Math.round((x - mn) / (mx - mn) * (ESC_AZ.length - 1))];
+  const claro = x => isNum(x) && mx !== mn && (x - mn) / (mx - mn) >= .5 || isNum(x) && mx === mn;
+  const cpm = num(m.celulas_serie) ? Math.round(m.celulas_serie / nm) : null, tpm = Math.floor(t.length / nm);
+  const mods = Array.from({length: nm}, (_, i) => {
+    const x = num(cap[i]), ts = t.slice(i * tpm, (i + 1) * tpm);
+    return `<div class="mod"><div class="mod-h"><b>Módulo ${i + 1}</b>${cpm ? `<span>${cpm} células</span>` : ""}</div>
+     <div class="modcap" style="background:${cor(x)};color:${claro(x) ? "#fff" : "#12233b"}${x != null && x === mn && mx !== mn ? ";outline:3px solid #d03a33" : ""}">${x == null ? "—" : fmt(x, 0) + " %"}</div>
+     ${ts.length ? `<div class="mod-t">${ts.map((y, j) => `<span class="tp">S${j + 1} · ${isNum(y) ? fmt(y, 0) + "°" : "—"}</span>`).join("")}</div>` : ""}</div>`;
+  }).join("");
+  return `<div class="card pb"><div class="sec-h"><h3>Mapa da bateria</h3><span class="sub">${m.celulas_serie ? m.celulas_serie + " células · " : ""}${nm} módulos</span></div>
+   <div class="pack"><span class="term p">+</span><span class="term m">−</span><div class="pk-mods" style="grid-template-columns:repeat(4,1fr)">${mods}</div></div>
+   ${isNum(c.min) && isNum(c.max) ? `<div class="kpis" style="margin-top:16px">${kpi("Célula mais baixa", fmtFix(c.min, 3), "V", "", (itemDe.cel_v_min || {}).confianca)}${kpi("Média das células", isNum(c.media) ? fmtFix(c.media, 3) : "—", "V", "", "")}${kpi("Célula mais alta", fmtFix(c.max, 3), "V", "", (itemDe.cel_v_max || {}).confianca)}</div>` : ""}
+   <div class="pk-nota">Percentagem = capacidade mínima do módulo${badgeConf((itemDe.mod_soh || {}).confianca)}. Este modelo não permite ler a tensão de cada célula só com leituras.</div></div>`;
+}
+function mapaBateria(l, itemDe) {
+  if (!prepararPack(l)) return mapaModulos(l, itemDe);
+  const v = VV(l), d = DD(l), {sizes, temps, ts, modsoh, st} = MB;
+  let off = 0;
+  const mods = sizes.map((sz, mi) => {
+    const cols = sz > 24 ? 12 : sz >= 10 ? 5 : 4;
+    const cel = Array.from({length: sz}, (_, j) => { const i = off + j; return `<div class="pc${i === MB.imin ? " min" : MB.fr.has(i) ? " fr" : ""}" data-i="${i}">${i + 1}</div>`; }).join("");
+    const tp = temps.map((_, k) => k).filter(k => MB.modT(k) === mi).map(k => `<span class="tp" data-s="${k}" data-k="${ts.k[k] == null ? "" : ts.k[k]}" title="Sensor ${k + 1}">S${k + 1} · ${temps[k] == null ? "—" : fmtFix(temps[k], 1) + "°"}</span>`).join("");
+    const h = `<div class="mod"><div class="mod-h"><b>${sizes.length > 1 ? "Módulo " + (mi + 1) : "Bateria"} · SoH ${modsoh[mi] == null ? "—" : esc(fmt(modsoh[mi], 1)) + " %"}</b><span>células ${off + 1}–${off + sz}</span></div><div class="mod-c" style="grid-template-columns:repeat(${cols},1fr)">${cel}</div>${tp ? `<div class="mod-t">${tp}</div>` : ""}</div>`;
+    off += sz; return h;
+  }).join("");
+  const lgv = k => Object.keys(MB_MODOS).map(m => { const [, u, dd] = MB_MODOS[m], s = st[m]; return `<span class="lg ${m}">${fmtFix(k === 0 ? s.min : s.max, dd)} ${u}</span>`; }).join("");
+  const sw = `<span class="sw">${lgv(0)}<span class="esc">${ESC_AZ.map(c => `<i style="background:${c}"></i>`).join("")}</span>${lgv(1)}</span>`;
+  const outras = mbArr(v.temps_outras);
+  const fracas = Array.isArray(d.cel_soh_fracas) ? d.cel_soh_fracas : [];
+  const cfSoc = (itemDe.cel_soc || {}).confianca;
+  return `<div class="card pb"><div class="sec-h"><h3>Mapa da bateria</h3><span class="sub">${MB.n} células${sizes.length > 1 ? " · " + sizes.length + " módulos" : ""}</span></div>
+   <div class="pack-wrap" id="pk" data-modo="t">
+   <div class="pk-tool noprint"><div class="seg">${Object.keys(MB_MODOS).map(m => `<button class="${m === "t" ? "pri" : ""}" data-m="${m}">${MB_MODOS[m][0]}${m === "c" ? badgeConf(cfSoc) : ""}</button>`).join("")}</div><span class="small mut">Passe o rato (ou toque) numa célula ou sensor para ver o detalhe.</span></div>
+   <div class="pk-info" id="pkinfo"><span class="hint">Nenhuma célula selecionada.</span></div>
+   <div class="pack"><span class="term p">+</span><span class="term m">−</span><div class="pk-mods"${sizes.length === 1 ? ` style="grid-template-columns:1fr"` : ""}>${mods}</div></div>
+   <div class="pk-leg"><span><b class="lg t" style="color:var(--tx)">Tensão</b><b class="lg s" style="color:var(--tx)">Saúde</b><b class="lg c" style="color:var(--tx)">Carga</b> (escala relativa)</span>${sw}
+    <span><span class="o" style="border-color:#d03a33"></span>mais fraca</span>${fracas.length ? `<span><span class="o" style="border-color:#e39a00"></span>abaixo da média</span>` : ""}
+    ${ts.min != null ? `<span class="sw"><span class="esc">${["#fde9d9", "#fbc79c", "#f59e6b", "#e0683f", "#a63416"].map(c => `<i style="background:${c}"></i>`).join("")}</span>sensores ${fmtFix(ts.min, 2)} – ${fmtFix(ts.max, 2)} °C</span>` : ""}</div></div>
+   ${outras.length || fracas.length ? `<div class="pk-out">${fracas.map(f => `<span class="chip" style="background:var(--warnbg);border-color:#f0d28a">Célula ${esc(f && f.celula)}: ${fmtFix(num(f && f.soh), 2)} %${num(f && f.dif) != null ? " (" + sg(num(f.dif), 2) + " pp)" : ""}</span>`).join("")}${outras.length ? `<span class="mut" style="margin-left:6px">Outros sensores:</span>${outras.map((x, i) => `<span class="chip">${i + 1}: ${x == null ? "—" : fmtFix(x, 1) + " °C"}</span>`).join("")}` : ""}</div>` : ""}
+   <div class="pk-nota">Distribuição das células pelos módulos estimada; a ordem é a que o carro envia.</div></div>`;
+}
+function pkModo(m) {
+  const w = $("#pk"); if (!w) return;
+  w.dataset.modo = m;
+  w.querySelectorAll(".seg button").forEach(b => b.classList.toggle("pri", b.dataset.m === m));
+  const s = MB.st[m];
+  w.querySelectorAll(".pc").forEach(e => { const k = s.k[+e.dataset.i]; if (k == null) e.removeAttribute("data-k"); else e.dataset.k = k; });
+}
+function pkInfo(e) {
+  const o = $("#pkinfo"); if (!o) return;
+  document.querySelectorAll("#pk .sel").forEach(x => x.classList.remove("sel")); e.classList.add("sel");
+  if (e.classList.contains("tp")) {
+    const k = +e.dataset.s, t = MB.temps[k];
+    o.innerHTML = `<div class="h">Sensor de temperatura ${k + 1} ${MB.sizes.length > 1 ? " · Módulo " + (MB.modT(k) + 1) : ""}</div><span>Temperatura <b>${fmtFix(t, 2)} °C</b></span><span>Média dos sensores <b>${fmtFix(media(MB.temps), 2)} °C</b> (${sg(t - media(MB.temps), 2)} °C)</span>`;
+    return;
+  }
+  const i = +e.dataset.i, r = MB.rows[i], f = FLAG[r.f];
+  o.innerHTML = `<div class="h">Célula ${r.n}${MB.sizes.length > 1 ? " · Módulo " + r.mod : ""} <span class="fl ${f[0]}" style="margin-left:8px">${f[1]}</span></div>
+   <span>Tensão <b>${fmtFix(r.v, 3)} V</b> (${sg(r.dv, 1)} mV vs média)</span><span>Saúde <b>${fmtFix(r.s, 2)} %</b> (${sg(r.ds, 2)} pp vs média)</span><span>Carga <b>${fmtFix(r.c, 2)} %</b></span>`;
+}
+function iniciarPack() {
+  const w = $("#pk"); if (!w) return;
+  pkModo("t");
+  w.addEventListener("mouseover", e => { const t = e.target.closest(".pc,.tp"); if (t) pkInfo(t); });
+  w.addEventListener("click", e => { const b = e.target.closest(".seg button"); if (b) return pkModo(b.dataset.m); const t = e.target.closest(".pc,.tp"); if (t) pkInfo(t); });
+}
+
+/* ---- distribuições e tabela ---- */
+function distribuicoes() {
+  if (!MB.n) return "";
+  return `<div class="card"><div class="sec-h"><h3>Distribuição das células</h3><span class="sub">quantas células em cada intervalo; linha tracejada = média</span></div><div class="hists">
+   <div class="hist"><div class="graf-t">Saúde (SoH) por célula</div>${histo(MB.dados.s, {titulo: "Histograma do SoH por célula", u: "%", f: x => fmtFix(x, 1)}) || `<span class="mut small">Sem dados.</span>`}</div>
+   <div class="hist"><div class="graf-t">Tensão por célula</div>${histo(MB.dados.t, {titulo: "Histograma da tensão por célula", u: "V", f: x => fmtFix(x, 3)}) || `<span class="mut small">Sem dados.</span>`}</div></div></div>`;
+}
+function tabelaCelHtml(itemDe) {
+  if (!MB.n) return "";
+  const cols = [["n", "Nº", 1], ["mod", "Módulo", 1], ["v", "Tensão (V)", 1], ["dv", "Δ mV vs média", 1], ["s", "SoH (%)", 1], ["ds", "Δ SoH (pp)", 1], ["c", "Carga (%)" + badgeConf((itemDe.cel_soc || {}).confianca), 1], ["f", "Estado", 0]];
+  return `<div class="card pb longo"><details id="dtab" class="pr-open"><summary style="font-size:18px;font-weight:700">Todas as células (${MB.n}) <span class="small mut" style="font-weight:500">· clique nos cabeçalhos para ordenar</span></summary>
+   <div class="tcel" style="margin-top:14px"><table class="ordena"><thead><tr>${cols.map(c => `<th class="${c[2] ? "n" : ""}" data-c="${c[0]}">${c[1]}</th>`).join("")}</tr></thead><tbody id="tcb"></tbody></table></div></details></div>`;
+}
+function tabelaCel() {
+  const tb = $("#tcb"); if (!tb) return;
+  const R = MB.rows.slice().sort((a, b) => { const x = a[TB.col], y = b[TB.col]; if (x == null && y == null) return a.n - b.n; if (x == null) return 1; if (y == null) return -1; return (x - y) * TB.dir || a.n - b.n; });
+  tb.innerHTML = R.map(r => `<tr><td class="n">${r.n}</td><td class="n">${r.mod}</td><td class="n">${fmtFix(r.v, 3)}</td><td class="n">${sg(r.dv, 1)}</td><td class="n">${fmtFix(r.s, 2)}</td><td class="n">${sg(r.ds, 2)}</td><td class="n">${fmtFix(r.c, 2)}</td><td><span class="fl ${FLAG[r.f][0]}">${FLAG[r.f][1]}</span></td></tr>`).join("");
+  document.querySelectorAll("#dtab th").forEach(th => { th.classList.toggle("on", th.dataset.c === TB.col); th.classList.toggle("d", TB.dir < 0); });
+}
+function iniciarTabela() {
+  const t = $("#dtab"); if (!t) return;
+  t.classList.remove("pr-open"); t.classList.add("pr-open");
+  t.querySelectorAll("th").forEach(th => th.onclick = () => { const c = th.dataset.c; if (TB.col === c) TB.dir = -TB.dir; else { TB.col = c; TB.dir = 1; } tabelaCel(); });
+  tabelaCel();
+}
+
+/* ---- 12 V e DTC ---- */
+function v12Svg(x) {
+  const W = 600, H = 92, L = 16, R = 16, a = 11, b = 15, X = y => L + (Math.max(a, Math.min(b, y)) - a) / (b - a) * (W - L - R);
+  const z = [[11, 11.8, "#f3b4b0"], [11.8, 12.4, "#f6d88f"], [12.4, 14.9, "#b9e1c7"], [14.9, 15, "#f6d88f"]];
+  let s = `<svg class="graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tensão da bateria de 12 V: ${esc(fmtFix(x, 2))} V"><defs><clipPath id="v12c"><rect x="${L}" y="38" width="${W - L - R}" height="18" rx="9"/></clipPath></defs><g clip-path="url(#v12c)">`;
+  z.forEach(q => { s += `<rect x="${X(q[0]).toFixed(1)}" y="38" width="${(X(q[1]) - X(q[0])).toFixed(1)}" height="18" fill="${q[2]}"/>`; });
+  s += `</g>`;
+  for (let t = 11; t <= 15; t++) s += `<text x="${X(t).toFixed(1)}" y="78" text-anchor="${t === 11 ? "start" : t === 15 ? "end" : "middle"}">${t} V</text>`;
+  if (isNum(x)) { const px = X(x); s += `<path d="M${px - 7},24 L${px + 7},24 L${px},36 Z" fill="#14202e"/><rect x="${px - 1.5}" y="36" width="3" height="22" fill="#14202e"/><text x="${Math.min(Math.max(px, 40), W - 40).toFixed(1)}" y="16" text-anchor="middle" style="font:700 14px system-ui;fill:#14202e">${esc(fmtFix(x, 2))} V</text>`; }
+  return s + `</svg>`;
+}
+function sec12v(l, itemDe) {
+  const v = VV(l), d = DD(l), x = num(v.b12_tensao), i = num(v.b12_corrente);
+  if (x == null && i == null) return "";
+  const est = x == null ? null : x < 11.8 ? ["problema", "Muito baixa"] : x < 12.4 ? ["atenção", "Baixa para o carro em repouso"] : x <= 14.9 ? ["bom", "Normal"] : ["atenção", "Alta"];
+  const b = d.b12_avaliacao;
+  return `<div class="card"><div class="sec-h"><h3>Bateria de 12 V</h3><span class="sub">escala de 11 a 15 V</span></div><div class="v12"><div>${v12Svg(x)}
+    <div class="leg-t"><span>■ <b style="color:#c9524b">&lt; 11,8 V</b> descarregada</span><span>■ <b style="color:#b8860b">11,8–12,4 V</b> fraca</span><span>■ <b style="color:#16874a">12,4–14,9 V</b> normal</span></div></div>
+    <div class="kpis ind" style="grid-template-columns:1fr 1fr;margin:0">${kpi("Tensão", x != null ? fmtFix(x, 2) : "—", "V", est ? est[1] : "", (itemDe.b12_tensao || {}).confianca)}${kpi("Corrente", i != null ? fmt(i, 1) : "—", "A", "", (itemDe.b12_corrente || {}).confianca)}</div></div>
+    <p class="small mut" style="margin:14px 0 0">Com o carro acordado, o conversor DC/DC mantém a bateria de 12 V a carregar (≈ 13,5–14,9 V); em repouso, uma bateria saudável tem ≥ 12,4 V.${b ? " Avaliação do programa: <b>" + esc(typeof b === "string" ? b : (b.nivel || JSON.stringify(b))) + "</b>." : ""}</p></div>`;
+}
+function dtcDec(st) {
+  const n = typeof st === "number" ? st : typeof st === "string" ? parseInt(st, /^0x|[a-f]/i.test(st) ? 16 : 10) : NaN;
+  if (!isFinite(n)) return {hex: String(st), tags: [`<span class="dt h">Estado ${esc(st)}</span>`]};
+  const t = [];
+  if (n & 1) t.push(`<span class="dt">Falhou agora</span>`);
+  if (n & 4) t.push(`<span class="dt p">Pendente</span>`);
+  if (n & 8) t.push(`<span class="dt">Confirmado</span>`);
+  if (n & 32) t.push(`<span class="dt p">Falhou desde a última limpeza</span>`);
+  if (n & ~(1 | 4 | 8 | 32)) t.push(`<span class="dt h">Outros bits: 0x${(n & ~(1 | 4 | 8 | 32)).toString(16).toUpperCase()}</span>`);
+  if (!t.length) t.push(`<span class="dt h">Sem indicadores ativos</span>`);
+  return {hex: "0x" + n.toString(16).toUpperCase().padStart(2, "0"), tags: t};
+}
+function secDtc(l, nomes) {
+  const dt = l.dtcs || {}; nomes = nomes || {};
+  const stN = st => typeof st === "number" ? st : typeof st === "string" ? parseInt(st, /^0x|[a-f]/i.test(st) ? 16 : 10) : 0;
+  const idHex = k => k === "SME" ? "07" : String(k).replace(/^0x/i, "").toUpperCase();
+  const rot = k => { const n = nomes[idHex(k)]; return (n && !/^\(/.test(n) ? n : "") || (k === "SME" ? "Bateria de alta tensão (SME)" : "Centralina 0x" + idHex(k)); };
+  let h = "", tem = false, ativasTot = 0;
+  Object.keys(dt).forEach(ecu => {
+    const x = dt[ecu];
+    if (Array.isArray(x)) {
+      const ativ = x.filter(r => stN(r[1]) & 1).length; ativasTot += ativ;
+      const cab = `<div class="dtc-h"><b>${esc(rot(ecu))}</b><span class="mut small mono" style="margin-left:8px">0x${esc(idHex(ecu))}</span><span class="sub"><span class="badge ${x.length ? "b-nd" : "b-bom"}">${x.length} código${x.length === 1 ? "" : "s"}</span> ${ativ ? `<span class="badge b-problema">${ativ} ativo${ativ > 1 ? "s" : ""}</span>` : `<span class="badge b-bom">0 ativos</span>`}</span></div>`;
+      if (!x.length) { h += `<div class="dtc-e">${cab}<div class="small mut" style="margin-top:6px">Sem códigos de avaria.</div></div>`; return; }
+      tem = true;
+      h += `<div class="dtc-e">${cab}<div class="tw"><table class="dtc"><thead><tr><th>Código</th><th>Estado</th><th>Detalhe</th></tr></thead><tbody>${x.map(r => { const q = dtcDec(r[1]), a = stN(r[1]) & 1; return `<tr${a ? ' style="background:#fff3f2"' : ""}><td class="mono m"><b>${esc(r[0])}</b></td><td class="mono m">${esc(q.hex)}</td><td>${a ? `<span class="dt" style="background:var(--bad);color:#fff">ATIVO</span>` : ""}${q.tags.join("")}</td></tr>`; }).join("")}</tbody></table></div></div>`;
+    } else h += `<div class="dtc-e"><div class="dtc-h"><b>${esc(rot(ecu))}</b></div><div class="aviso" style="margin:8px 0 0">Não foi possível ler (${esc(x && x.erro ? x.erro : JSON.stringify(x))}).</div></div>`;
+  });
+  const sr = (l.valores && l.valores.ecus_sem_resposta) || [];
+  if (sr.length) h += `<p class="small mut" style="margin:12px 0 0">Não responderam (ou não existem neste carro): ${sr.map(k => esc(rot(k))).join(", ")}.</p>`;
+  return `<div class="card longo"><div class="sec-h"><h3>Códigos de avaria (DTC)</h3><span class="sub">por centralina · ${ativasTot ? `<b style="color:var(--bad)">${ativasTot} ativo${ativasTot > 1 ? "s" : ""}</b>` : "nenhum ativo"}</span></div>${h || `<span class="mut">Não lidos.</span>`}
+   ${tem ? `<p class="small mut" style="margin:12px 0 0">Só o ISTA dá a descrição oficial destes códigos. Muitos códigos de comunicação (CD…, 801C…, CE…) aparecem depois de sessões de diagnóstico e não indicam avaria real. Códigos como CAD… ou 21F… são registos internos da BMW. “Falhou desde a última limpeza” significa que o evento ocorreu no passado e já não está ativo.</p>` : ""}</div>`;
+}
+
+/* ---- página ---- */
+async function pgLeitura(id) {
+  app.innerHTML = `<span class="mut">A carregar…</span>`;
+  const l = await get("/api/leitura/" + encodeURIComponent(id));
+  const vin = l.vin || (l.veiculo && l.veiculo.vin) || "";
+  let vei = {}, nomesEcus = {};
+  try { const vs = await get("/api/veiculos"); vei = vs.find(x => x.vin === vin) || {}; } catch (e) {}
+  try { nomesEcus = (await get("/api/perfil/" + encodeURIComponent(l.perfil || "bmw_ev"))).nomes_ecus || {}; } catch (e) {}
+  const v = VV(l), d = DD(l), er = EE(l), m = MM(l), itens = l.itens || [], av = d.avaliacao;
+  const nivel = av && av.nivel || "nd", motivos = (av && av.motivos) || [];
+  const tLabel = {bom: "Bateria em bom estado", "atenção": "Atenção", problema: "Problema detetado", nd: "Sem avaliação"}[nivel] || nivel;
+  const itemDe = {}; itens.forEach(i => itemDe[i.id] = i);
+  const cf = id => (itemDe[id] || {}).confianca;
+  const soh = sohDe(l), km = kmDe(l), ct = d.cel_tensoes || {}, tt = d.cel_temperaturas || {};
+  const nomB = m && num(m.kwh_bruto), nomL = m && num(m.kwh_liquido), ahNom = num(v.capacidade_nominal_ah) != null ? v.capacidade_nominal_ah : (m && num(m.ah_nominal));
+  const ah = num(v.capacidade_ah) != null ? v.capacidade_ah : num(d.ah_estimado);
+  const tmed = num(v.temp_media) != null ? v.temp_media : num(tt.media), dm = deltaMv(l), v12 = num(v.b12_tensao);
+  const tiles = [
+    kpi("Capacidade", ah != null ? fmt(ah, 1) : "—", "Ah", ahNom != null ? "de origem: " + fmt(ahNom, 0) + " Ah" : "", cf("capacidade_ah")),
+    kpi("Energia bruta", num(d.kwh_bruto_atual) != null ? fmt(d.kwh_bruto_atual, 1) : "—", "kWh", (nomB != null ? "de " + fmt(nomB, 0) + " kWh" : "") + (num(d.kwh_bruto_perdido) != null ? " · perdeu " + fmt(d.kwh_bruto_perdido, 1) : "")),
+    kpi("Energia útil", num(d.kwh_liquido_atual) != null ? fmt(d.kwh_liquido_atual, 1) : "—", "kWh", (nomL != null ? "de " + fmt(nomL, 0) + " kWh" : "") + (num(d.kwh_liquido_perdido) != null ? " · perdeu " + fmt(d.kwh_liquido_perdido, 1) : "")),
+    kpi("Tensão do pack", num(v.hv_tensao) != null ? fmt(v.hv_tensao, 1) : "—", "V", isNum(ct.media) ? "média por célula " + fmtFix(ct.media, 3) + " V" : "", cf("hv_tensao")),
+    kpi("Carga real", num(v.soc) != null ? fmt(v.soc, 1) : "—", "%", "carga das células (o painel mostra outra)", cf("soc")),
+    kpi("Temperatura média", tmed != null ? fmt(tmed, 1) : "—", "°C", isNum(tt.min) && isNum(tt.max) ? "mín–máx " + fmt(tt.min, 1) + "–" + fmt(tt.max, 1) + " °C" : "", cf("temp_media")),
+    kpi("Δ entre células", dm != null ? fmt(dm, 1) : "—", "mV", isNum(ct.min) && isNum(ct.max) ? fmtFix(ct.min, 3) + "–" + fmtFix(ct.max, 3) + " V" : "", cf("cel_tensoes")),
+    kpi("Bateria de 12 V", v12 != null ? fmtFix(v12, 2) : "—", "V", num(v.b12_corrente) != null ? "corrente " + fmt(v.b12_corrente, 1) + " A" : "", cf("b12_tensao"))
+  ].join("");
+  let h = `<div class="row noprint" style="justify-content:space-between;margin-bottom:16px"><a href="#veiculo/${encodeURIComponent(vin)}" class="btn">← Histórico do veículo</a><button class="pri" onclick="window.print()">Imprimir / PDF</button></div>
+  <div class="card hero">
+   <div class="hero-car">${fotoCarro(vei.foto)}${placa(vei.matricula, true)}</div>
+   <div><div class="mut small" style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Relatório de saúde da bateria</div>
+    <div class="hero-nome">${esc(vei.alcunha || (m && m.nome) || vei.modelo || "Veículo")}</div><div class="hero-mod">${esc((m && m.nome) || vei.modelo || "modelo desconhecido")}</div><div class="hero-vin">${esc(vin || "—")}</div>
+    <div class="hero-meta"><div><div class="l">Quilómetros</div><div class="v">${km != null ? fmt(km, 0) + " km" : "—"}</div></div><div><div class="l">Data e hora</div><div class="v">${esc(fmtData(l.data))}</div></div>
+     <div><div class="l">Origem</div><div class="v">${esc(l.origem || "—")}</div></div><div><div class="l">Leitura n.º</div><div class="v">${esc(l.id)}</div></div></div></div>
+   <div class="hero-g">${gaugeSvg(soh, nivel, {size: 188, sw: 17})}${chipEstado(nivel)}${isNum(v.soh_min) && isNum(v.soh_max) ? `<div class="rg">células: ${fmt(v.soh_min, 1)} – ${fmt(v.soh_max, 1)} %</div>` : ""}</div></div>
+  ${!m ? `<div class="aviso">Modelo desconhecido: não é possível comparar com os valores nominais. Defina o modelo em <a href="#veiculos">Veículos</a>.</div>` : ""}
+  <div class="estado ${esc(nivel)}"><span class="luz" style="background:${COR_N[nivel] || COR_N.nd}"></span><div><h4>${esc(tLabel)}</h4>${motivos.length ? `<ul>${motivos.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<span class="mut">Sem observações.</span>`}</div></div>
+  <div class="card"><div class="sec-h"><h3>Indicadores principais</h3><span class="sub">${soh != null && v.soh == null ? "SoH estimado pela capacidade" : "valores lidos do gestor da bateria (BMS)"}</span></div><div class="kpis">${tiles}</div></div>
+  ${barraEnergia(d, m)}${mapaBateria(l, itemDe)}`;
+  const sus = Array.isArray(d.cel_suspeitas) ? d.cel_suspeitas : [];
+  if (sus.length) h += `<div class="card"><div class="sec-h"><h3>Células suspeitas</h3></div><div class="tw"><table><thead><tr><th>Célula</th><th class="n">Tensão (V)</th><th class="n">Desvio (mV)</th></tr></thead><tbody>${sus.map(s => `<tr><td>${esc(s.celula)}</td><td class="n">${fmtFix(s.v, 3)}</td><td class="n">${fmt(s.dif_mv, 0)}</td></tr>`).join("")}</tbody></table></div></div>`;
+  h += distribuicoes() + analiseHtml(l) + tabelaCelHtml(itemDe) + `<div class="pb"></div>` + sec12v(l, itemDe) + secDtc(l, nomesEcus);
+
+  /* valores lidos por grupo (referência completa) */
+  const grupos = GRUPOS.map(x => x[0]); itens.forEach(i => { const g = i.grupo || "outros"; if (!grupos.includes(g)) grupos.push(g); });
+  const lidos = id => v[id] !== undefined && v[id] !== null && !(Array.isArray(v[id]) && !v[id].length);
+  const linha = i => `<div class="it"><span>${esc(i.nome || i.id)}${badgeConf(i.confianca)}</span><span class="v">${valTxt(v[i.id], i)}${i.unid ? ` <span class="mut">${esc(i.unid)}</span>` : ""}</span></div>`;
+  let todos = "";
+  for (const g of grupos) {
+    const r = itens.filter(i => (i.grupo || "outros") === g && lidos(i.id) && !i.oculto && !Array.isArray(v[i.id])).map(linha).join("");
+    if (r) todos += `<h3>${esc(nomeGrupo(g))}</h3><div class="itens">${r}</div>`;
+  }
+  if (m) todos += `<h3>Valores nominais do modelo</h3><div class="itens">
+     <div class="it"><span>Energia bruta</span><span class="v">${m.kwh_bruto != null ? fmt(m.kwh_bruto, 1) + " kWh" : "—"}</span></div>
+     <div class="it"><span>Energia líquida</span><span class="v">${m.kwh_liquido != null ? fmt(m.kwh_liquido, 1) + " kWh" : "—"}</span></div>
+     <div class="it"><span>Tensão nominal</span><span class="v">${m.v_nominal != null ? fmt(m.v_nominal, 1) + " V" : "—"}</span></div>
+     <div class="it"><span>Capacidade nominal</span><span class="v">${m.ah_nominal != null ? fmt(m.ah_nominal, 1) + " Ah" : "—"}</span></div>
+     <div class="it"><span>Células / módulos</span><span class="v">${m.celulas != null ? fmt(m.celulas, 0) : "—"} / ${m.modulos != null ? fmt(m.modulos, 0) : "—"}</span></div></div>${m.fonte ? `<div class="small mut">Fonte: ${esc(m.fonte)}</div>` : ""}`;
+  if (todos) h += `<div class="card noprint"><details><summary style="font-size:18px;font-weight:700">Todos os valores lidos</summary><div style="margin-top:8px">${todos}</div></details></div>`;
+
+  const nl = itens.filter(i => !lidos(i.id) && !i.oculto);
+  if (nl.length) h += `<div class="card noprint"><details><summary>Não lidos (${nl.length})</summary><div class="itens" style="margin-top:8px">${nl.map(i => `<div class="it nl"><span>${esc(i.nome || i.id)}</span><span class="small">${esc(er[i.id] || (i.did ? "sem resposta" : "DID desconhecido"))}</span></div>`).join("")}</div></details></div>`;
+  const br = l.brutos || {}, bk = Object.keys(br);
+  if (bk.length) h += `<div class="card noprint"><details><summary>Dados brutos (${bk.length})</summary><div class="tw"><table><thead><tr><th>ECU:DID</th><th>Valor (hex)</th></tr></thead><tbody>${bk.map(k => `<tr><td class="mono">${esc(k)}</td><td class="mono">${br[k] && typeof br[k] === "object" ? `<span class="mut">${esc(br[k].erro || JSON.stringify(br[k]))}</span>` : esc(br[k])}</td></tr>`).join("")}</tbody></table></div></details></div>`;
+
+  h += `<div class="card noprint"><div class="sec-h"><h3>Notas e quilómetros</h3></div>
+   <div class="campo"><label>Quilómetros</label><input id="nkm" value="${l.km != null ? esc(l.km) : ""}" inputmode="numeric" size="10"></div>
+   <div><label>Notas</label><textarea id="nnotas" rows="3">${esc(l.notas || "")}</textarea></div>
+   <div class="row" style="margin-top:10px"><button class="pri" id="nsv">Guardar</button><button id="nre">Recalcular (redescodificar)</button><span id="nmsg" class="small mut"></span></div></div>`;
+  if (l.notas) h += `<div class="print-only card"><b>Notas:</b> ${esc(l.notas)}</div>`;
+  h += `<div class="rodape">Valores informativos lidos do BMS do carro. Não é um teste oficial BMW; para efeitos de garantia é necessário o teste ISTA. Os valores marcados “por confirmar” ainda estão em validação.</div>`;
+  app.innerHTML = h;
+  iniciarPack(); iniciarTabela();
+  $("#nsv").onclick = async () => {
+    const k = $("#nkm").value.trim();
+    try { await post("/api/leitura/" + l.id + "/notas", {notas: $("#nnotas").value, km: /^\d+$/.test(k) ? parseInt(k, 10) : null}); $("#nmsg").textContent = "Guardado."; } catch (e) { $("#nmsg").textContent = e.message; }
+  };
+  $("#nre").onclick = async () => { try { $("#nmsg").textContent = "A recalcular…"; await post("/api/leitura/" + l.id + "/redescodificar"); pgLeitura(id); } catch (e) { $("#nmsg").textContent = e.message; } };
+}
+const _abertos = [];
+window.addEventListener("beforeprint", () => { document.querySelectorAll("details.pr-open").forEach(d => { if (!d.open) { d.open = true; _abertos.push(d); } }); });
+window.addEventListener("afterprint", () => { while (_abertos.length) _abertos.pop().open = false; });
+
+/* ================= 5. Descoberta ================= */
+const DES = {ref: null, ultimo: null, ips: ""};
+const PRESETS = [["SME 07 · DD00–DFFF", "07", "DD00", "DFFF"], ["SME 07 · 4000–4FFF", "07", "4000", "4FFF"], ["BDC 40 · D000–DFFF", "40", "D000", "DFFF"]];
+function bytesDe(hex) { const b = []; hex = String(hex || "").replace(/[^0-9a-fA-F]/g, ""); for (let i = 0; i + 1 < hex.length; i += 2) b.push(parseInt(hex.substr(i, 2), 16)); return b; }
+function previews(hex) {
+  const b = bytesDe(hex); if (!b.length) return "";
+  const u16 = b.length >= 2 ? (b[0] << 8 | b[1]) : null, s16 = u16 != null ? (u16 > 32767 ? u16 - 65536 : u16) : null;
+  let t = `u8: ${b[0]}`;
+  if (u16 != null) t += ` · u16: ${u16} · s16: ${s16}<br>s16×0,1: ${esc(fmt(s16 * .1, 1))} · ×0,01: ${esc(fmt(s16 * .01, 2))} · ×0,001: ${esc(fmt(s16 * .001, 3))}`;
+  if (b.every(c => c >= 32 && c < 127)) t += `<br>ascii: ${esc(String.fromCharCode(...b))}`;
+  return t;
+}
+async function pgDescoberta() {
+  await carregarEstado();
+  app.innerHTML = `<h2>Descoberta (avançado)</h2>
+  <div class="card"><div class="aviso" style="margin-top:0">Nos modelos Gen5/Gen6 (iX3 Neue Klasse, i4, iX) os identificadores de dados (DIDs) <b>não são públicos</b>. Estas ferramentas ajudam a encontrá-los. São todas <b>só de leitura</b>: não escrevem nada no carro.</div>
+   <div class="campo"><label>Endereço IP do carro</label><input id="dip" size="18" placeholder="169.254.1.20"></div>
+   <button id="dsim">Usar simulador (127.0.0.1)</button></div>
+
+  <div class="card"><h3 style="margin-top:0">a) Mapa de centralinas</h3>
+   <p class="mut small">Pergunta a cada endereço se existe uma centralina (ECU) a responder.</p>
+   <div class="row"><button class="pri" id="becus">Procurar centralinas</button></div>
+   <div id="recus"></div><div class="log" id="lecus" style="display:none"></div></div>
+
+  <div class="card"><h3 style="margin-top:0">b) Varredura de DIDs</h3>
+   <div class="row" id="presets">${PRESETS.map((p, i) => `<button data-i="${i}">${esc(p[0])}</button>`).join("")}</div>
+   <div style="margin-top:8px"><div class="campo"><label>ECU (hex)</label><input id="vecu" value="07" size="4"></div>
+   <div class="campo"><label>Início (hex)</label><input id="vini" value="DD00" size="6"></div>
+   <div class="campo"><label>Fim (hex)</label><input id="vfim" value="DFFF" size="6"></div></div>
+   <div class="row"><button class="pri" id="bvar">Iniciar varredura</button><button id="bvp" style="display:none">Parar</button>
+    <button id="bref">Guardar última varredura como referência</button><button id="blref">Limpar referência</button><span id="refinfo" class="small mut"></span></div>
+   <div class="prog" id="vprog" style="display:none"><div></div></div>
+   <div class="log" id="lvar" style="display:none"></div>
+   <div id="rvar"></div>
+   <p class="small mut">Comparar: faça uma varredura, guarde-a como referência, altere a situação do carro (por exemplo, a carregar vs. parado) e repita. Os DIDs cujo valor mudou ficam destacados.</p></div>
+
+  <div class="card" id="editor"><h3 style="margin-top:0">c) Editor do perfil <span class="mono small">bmw_ev</span></h3>
+   <div id="atrib" class="card" style="display:none;background:#f6f9ff"></div>
+   <textarea id="ptxt" rows="22" spellcheck="false" class="mono" style="font-family:Consolas,monospace;font-size:13px"></textarea>
+   <div class="row" style="margin-top:8px"><button id="pval">Validar JSON</button><button class="pri" id="psv">Guardar e redescodificar</button><button id="prec">Recarregar do servidor</button></div>
+   <div id="pmsg"></div></div>`;
+  const ipEl = $("#dip"); ipEl.value = DES.ips;
+  ipEl.onchange = () => DES.ips = ipEl.value.trim();
+  $("#dsim").onclick = async () => { try { await post("/api/simulador"); ipEl.value = DES.ips = "127.0.0.1"; } catch (e) { alert(e.message); } };
+  const ip = () => { const x = ipEl.value.trim(); DES.ips = x; return x; };
+
+  $("#becus").onclick = async () => {
+    if (!ip()) return alert("Indique o IP.");
+    const log = $("#lecus"); log.style.display = "block"; log.textContent = "A iniciar…"; $("#recus").innerHTML = "";
+    $("#becus").disabled = true;
+    try {
+      const r = await post("/api/ecus", {ip: ip()}); const t = await correrTarefa(r.tarefa, log); if (!t) return;
+      if (t.estado !== "feito") { $("#recus").innerHTML = msgErro(t.erro || "Falhou."); return; }
+      const res = t.resultado || {}, ks = Object.keys(res);
+      $("#recus").innerHTML = ks.length ? `<div class="tw"><table><thead><tr><th>Endereço</th><th>Resposta</th></tr></thead><tbody>${ks.map(k => `<tr><td class="mono">${esc(k)}</td><td class="mono small">${esc(res[k] && typeof res[k] === "object" ? JSON.stringify(res[k]) : res[k])}</td></tr>`).join("")}</tbody></table></div>` : `<div class="aviso">Nenhuma centralina respondeu.</div>`;
+    } catch (e) { $("#recus").innerHTML = msgErro(e); } finally { if ($("#becus")) $("#becus").disabled = false; }
+  };
+  document.querySelectorAll("#presets button").forEach(b => b.onclick = () => { const p = PRESETS[b.dataset.i]; $("#vecu").value = p[1]; $("#vini").value = p[2]; $("#vfim").value = p[3]; });
+  const refInfo = () => { $("#refinfo").textContent = DES.ref ? `Referência guardada (${Object.keys(DES.ref.dados).length} DIDs, ECU ${DES.ref.ecu}).` : "Sem referência."; };
+  refInfo();
+  $("#bref").onclick = () => { if (!DES.ultimo) return alert("Faça primeiro uma varredura."); DES.ref = DES.ultimo; refInfo(); mostrarVarredura(); };
+  $("#blref").onclick = () => { DES.ref = null; refInfo(); mostrarVarredura(); };
+  $("#bvar").onclick = async () => {
+    if (!ip()) return alert("Indique o IP.");
+    const ecu = $("#vecu").value.trim(), ini = $("#vini").value.trim(), fim = $("#vfim").value.trim();
+    if (![ecu, ini, fim].every(x => /^[0-9a-fA-F]{1,4}$/.test(x))) return alert("ECU e limites têm de ser hexadecimais (ex.: 07, DD00, DFFF).");
+    const log = $("#lvar"), pr = $("#vprog"); log.style.display = "block"; log.textContent = "A iniciar…"; pr.style.display = "block"; pr.firstElementChild.style.width = "0";
+    $("#bvar").disabled = true; $("#bvp").style.display = "";
+    const a = parseInt(ini, 16), b = parseInt(fim, 16);
+    try {
+      const r = await post("/api/varrer", {ip: ip(), ecu, inicio: ini, fim});
+      $("#bvp").onclick = () => post("/api/tarefa/" + r.tarefa + "/parar").catch(() => {});
+      const t = await correrTarefa(r.tarefa, log, tt => {
+        const ms = tt.mensagens || [], last = ms[ms.length - 1] || "", mm = last.match(/\b([0-9A-Fa-f]{4})\b/);
+        if (mm && b > a) { const p = (parseInt(mm[1], 16) - a) / (b - a) * 100; if (p >= 0 && p <= 100) pr.firstElementChild.style.width = p + "%"; }
+      });
+      if (!t) return;
+      if (t.estado === "feito") { pr.firstElementChild.style.width = "100%"; DES.ultimo = {ecu, ini, fim, dados: t.resultado || {}}; mostrarVarredura(); }
+      else $("#rvar").innerHTML = msgErro(t.erro || "Falhou.");
+    } catch (e) { $("#rvar").innerHTML = msgErro(e); } finally { if ($("#bvar")) { $("#bvar").disabled = false; $("#bvp").style.display = "none"; } }
+  };
+  function mostrarVarredura() {
+    const u = DES.ultimo, box = $("#rvar"); if (!u) { box.innerHTML = ""; return; }
+    const ks = Object.keys(u.dados).sort((x, y) => parseInt(x, 16) - parseInt(y, 16));
+    const ref = DES.ref && DES.ref !== u ? DES.ref.dados : null;
+    const mud = k => ref && (k in ref ? ref[k] !== u.dados[k] : true);
+    const nm = ks.filter(mud).length;
+    if (!ks.length) { box.innerHTML = `<div class="aviso">Nenhum DID respondeu neste intervalo.</div>`; return; }
+    box.innerHTML = `<h3>${ks.length} DIDs encontrados ${ref ? `· <span class="badge b-atenção">${nm} alterados face à referência</span>` : ""}</h3>
+     ${ref ? `<label style="display:inline-block"><input type="checkbox" id="soalt"> mostrar só alterados</label>` : ""}
+     <div class="tw"><table><thead><tr><th>DID</th><th class="n">Bytes</th><th>Hex</th>${ref ? "<th>Antes</th>" : ""}<th>Interpretações</th><th></th></tr></thead><tbody>${ks.map(k => {
+      const hx = String(u.dados[k] == null ? "" : u.dados[k]);
+      return `<tr class="${mud(k) ? "mudou" : ""}" data-m="${mud(k) ? 1 : 0}"><td class="mono"><b>${esc(k)}</b></td><td class="n">${bytesDe(hx).length}</td><td class="mono">${esc(hx)}</td>${ref ? `<td class="mono">${esc(ref[k] == null ? "(novo)" : ref[k])}</td>` : ""}<td class="small">${previews(hx)}</td><td><button class="usar" data-did="${esc(k)}">Usar no perfil</button></td></tr>`;
+    }).join("")}</tbody></table></div>`;
+    const so = $("#soalt"); if (so) so.onchange = () => box.querySelectorAll("tbody tr").forEach(tr => tr.style.display = so.checked && tr.dataset.m !== "1" ? "none" : "");
+    box.querySelectorAll(".usar").forEach(b => b.onclick = () => abrirAtribuir(b.dataset.did, u));
+  }
+  mostrarVarredura();
+
+  const ta = $("#ptxt");
+  const carregarPerfil = async () => {
+    try { const p = await get("/api/perfil/bmw_ev"); ta.value = JSON.stringify(p, null, 2); $("#pmsg").innerHTML = ""; } catch (e) { $("#pmsg").innerHTML = msgErro(e); }
+  };
+  await carregarPerfil();
+  const validar = () => {
+    try { const p = JSON.parse(ta.value); if (!p || p.id !== "bmw_ev" || !Array.isArray(p.itens)) throw new Error("O perfil tem de ter id \"bmw_ev\" e uma lista \"itens\"."); return p; }
+    catch (e) { $("#pmsg").innerHTML = msgErro("JSON inválido: " + e.message); return null; }
+  };
+  $("#pval").onclick = () => { if (validar()) $("#pmsg").innerHTML = `<div class="ok">JSON válido.</div>`; };
+  $("#prec").onclick = () => { if (!confirm("Descartar alterações por guardar e recarregar?")) return; carregarPerfil(); };
+  $("#psv").onclick = async () => {
+    const p = validar(); if (!p) return;
+    try { const r = await api("PUT", "/api/perfil/bmw_ev", {perfil: p, redescodificar: true}); $("#pmsg").innerHTML = `<div class="ok">Perfil guardado (cópia de segurança criada). Leituras redescodificadas: ${esc(r.redescodificadas)}.</div>`; }
+    catch (e) { $("#pmsg").innerHTML = msgErro(e); }
+  };
+  function abrirAtribuir(did, u) {
+    const p = validar(); if (!p) { $("#editor").scrollIntoView(); return; }
+    const livres = p.itens.filter(i => !i.did);
+    const box = $("#atrib"); box.style.display = "block";
+    const hx = u.dados[did];
+    box.innerHTML = `<b>Usar DID <span class="mono">${esc(did)}</span> (${bytesDe(hx).length} bytes, <span class="mono">${esc(hx)}</span>) num item</b>
+     <div style="margin-top:8px"><div class="campo"><label>Item sem DID</label><select id="aitem">${livres.map(i => `<option value="${esc(i.id)}">${esc(i.id)} — ${esc(i.nome || "")}</option>`).join("") || `<option value="">(nenhum item livre)</option>`}</select></div>
+     <div class="campo"><label>Tipo</label><select id="atipo">${["u8","s8","u16","s16","u24","u32","ascii","hex","array_u16","array_s8"].map(t => `<option>${t}</option>`).join("")}</select></div>
+     <div class="campo"><label>Posição (byte)</label><input id="apos" value="0" size="4"></div>
+     <div class="campo"><label>Fator</label><input id="afat" value="1" size="8"></div>
+     <div class="small mut" id="aprev"></div>
+     <div class="row"><button class="pri" id="aok">Aplicar ao JSON</button><button id="acan">Fechar</button></div></div>`;
+    const it0 = () => p.itens.find(i => i.id === $("#aitem").value);
+    const prefill = () => { const i = it0(); if (!i) return; $("#atipo").value = i.tipo || "u16"; $("#afat").value = i.fator != null ? i.fator : 1; $("#apos").value = i.pos != null ? i.pos : 0; };
+    const prev = () => {
+      const b = bytesDe(hx), t = $("#atipo").value, pos = parseInt($("#apos").value, 10) || 0, f = parseFloat(String($("#afat").value).replace(",", ".")) || 1;
+      const s = n => b.slice(pos, pos + n); let v = null;
+      if (t === "u8" && s(1).length === 1) v = s(1)[0];
+      else if (t === "s8" && s(1).length === 1) v = s(1)[0] > 127 ? s(1)[0] - 256 : s(1)[0];
+      else if ((t === "u16" || t === "s16") && s(2).length === 2) { v = s(2)[0] << 8 | s(2)[1]; if (t === "s16" && v > 32767) v -= 65536; }
+      else if (t === "u24" && s(3).length === 3) v = s(3)[0] * 65536 + (s(3)[1] << 8) + s(3)[2];
+      else if (t === "u32" && s(4).length === 4) v = s(4)[0] * 16777216 + (s(4)[1] << 16) + (s(4)[2] << 8) + s(4)[3];
+      $("#aprev").textContent = v != null ? `Pré-visualização: ${fmt(v * f, 4)}` : "";
+    };
+    $("#aitem").onchange = () => { prefill(); prev(); };
+    ["atipo", "apos", "afat"].forEach(i => $("#" + i).addEventListener("input", prev));
+    prefill(); prev();
+    $("#acan").onclick = () => { box.style.display = "none"; };
+    $("#aok").onclick = () => {
+      const i = it0(); if (!i) return;
+      i.did = did; i.tipo = $("#atipo").value; i.pos = parseInt($("#apos").value, 10) || 0;
+      const f = parseFloat(String($("#afat").value).replace(",", ".")); i.fator = isFinite(f) ? f : 1;
+      i.confianca = "a testar (encontrado na varredura " + u.ecu + ":" + did + ")";
+      ta.value = JSON.stringify(p, null, 2); box.style.display = "none";
+      $("#pmsg").innerHTML = `<div class="ok">Item "${esc(i.id)}" atualizado no texto. Reveja e clique em "Guardar e redescodificar".</div>`;
+    };
+    box.scrollIntoView({behavior: "smooth"});
+  }
+}
+
+rota();
+</script>
+<script>
+/* sinal de vida: a app fica ligada enquanto esta janela estiver aberta */
+(function () {
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8), v = () => fetch("/api/vivo/" + id).catch(() => {});
+  v(); setInterval(v, 4000);
+  addEventListener("pagehide", () => navigator.sendBeacon("/api/fechar/" + id));
+  addEventListener("pageshow", e => { if (e.persisted) v(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Tudo ignorado, exceto o que está nesta lista: assim dados de carros (VIN, matrícula,
+# fotos, tokens) nunca entram por engano.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/CREDITOS.md
+!/LICENSE
+!/bms_bmw.py
+!/Iniciar BMS.bat
+!/Gerar exe.bat
+!/bmsapp/
+!/testes/
+__pycache__/
+*.pyc
+*.bak
+*.sqlite*

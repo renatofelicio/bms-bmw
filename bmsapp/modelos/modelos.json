@@ -1,0 +1,784 @@
+{
+ "versao": "1.2",
+ "modelos": [
+  {
+   "nome": "iX3 (G08)",
+   "anos": "2020–2025",
+   "geracao": "Gen5",
+   "familia": [
+    "DU"
+   ],
+   "vin_regex": "^WB[A-Z0-9](4[1-4]DU|7X4[12])",
+   "foto": "ix3_g08",
+   "kwh_bruto": 80.0,
+   "kwh_liquido": 74.0,
+   "v_nominal": 345,
+   "ah_nominal": 232,
+   "celulas_serie": 94,
+   "celulas": 188,
+   "modulos": 10,
+   "fonte": "BMW: 80/74 kWh. batterydesign.net: 188 células 94s2p, 10 módulos, 345 V. Lido num iX3 de 2022.",
+   "confianca": "confirmado no carro",
+   "codigos": [
+    "41DU",
+    "7X41"
+   ]
+  },
+  {
+   "nome": "iX3 50 xDrive (NA5)",
+   "anos": "desde 2025",
+   "geracao": "Gen6 (800 V)",
+   "familia": [
+    "HR"
+   ],
+   "vin_regex": "^WB[A-Z0-9](3[1-4]HR)",
+   "foto": "ix3_na5",
+   "kwh_bruto": null,
+   "kwh_liquido": 108.7,
+   "v_nominal": 698.9,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "BMW: 108,7 kWh úteis, 698,9 V. Bruto não publicado pela BMW.",
+   "confianca": "por confirmar no carro",
+   "aliases": [
+    "iX3 (NA5, Neue Klasse, 2025+)"
+   ],
+   "codigos": [
+    "31HR"
+   ]
+  },
+  {
+   "nome": "iX3 40 (NA5)",
+   "anos": "desde 2026",
+   "geracao": "Gen6 (800 V)",
+   "familia": [
+    "HR"
+   ],
+   "vin_regex": "^WB[A-Z0-9](1[1-4]HR)",
+   "foto": "ix3_na5",
+   "kwh_bruto": null,
+   "kwh_liquido": 82.6,
+   "v_nominal": null,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "82,6 kWh úteis. Bruto não publicado.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "11HR"
+   ]
+  },
+  {
+   "nome": "iX3 40 xDrive (NA5)",
+   "anos": "desde 2026",
+   "geracao": "Gen6 (800 V)",
+   "familia": [
+    "HR"
+   ],
+   "vin_regex": "^WB[A-Z0-9](2[1-4]HR)",
+   "foto": "ix3_na5",
+   "kwh_bruto": null,
+   "kwh_liquido": null,
+   "v_nominal": null,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "Capacidade ainda não confirmada.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "21HR"
+   ]
+  },
+  {
+   "nome": "i4 eDrive40 (G26)",
+   "anos": "desde 2021",
+   "geracao": "Gen5",
+   "familia": [
+    "HD"
+   ],
+   "vin_regex": "^WB[A-Z0-9](7[1-4]AW|2[1-4]HD|6[1-4]HD)",
+   "foto": "i4",
+   "kwh_bruto": 83.9,
+   "kwh_liquido": 80.7,
+   "v_nominal": 398.5,
+   "ah_nominal": 210.6,
+   "celulas_serie": 108,
+   "celulas": 324,
+   "modulos": 7,
+   "fonte": "BMW: 83,9/80,7 kWh, 398,5 V, 210,6 Ah. 4 módulos de 72 células + 3 de 12.",
+   "confianca": "por confirmar no carro",
+   "aliases": [
+    "i4 eDrive40 / M50 (G26)"
+   ],
+   "codigos": [
+    "71AW",
+    "21HD",
+    "61HD"
+   ]
+  },
+  {
+   "nome": "i4 xDrive40 (G26)",
+   "anos": "desde 2024",
+   "geracao": "Gen5",
+   "familia": [
+    "HD"
+   ],
+   "vin_regex": "^WB[A-Z0-9](4[1-4]HD)",
+   "foto": "i4",
+   "kwh_bruto": 83.9,
+   "kwh_liquido": 80.7,
+   "v_nominal": 398.5,
+   "ah_nominal": 210.6,
+   "celulas_serie": 108,
+   "celulas": 324,
+   "modulos": 7,
+   "fonte": "Valores do i4 eDrive40, por confirmar para esta versão.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "41HD"
+   ]
+  },
+  {
+   "nome": "i4 M50 / M60 (G26)",
+   "anos": "desde 2021",
+   "geracao": "Gen5",
+   "familia": [
+    "HD"
+   ],
+   "vin_regex": "^WB[A-Z0-9](3[1-4]AW|3[1-4]HD|7[1-4]HD)",
+   "foto": "i4_m50",
+   "kwh_bruto": 83.9,
+   "kwh_liquido": 80.7,
+   "v_nominal": 398.5,
+   "ah_nominal": 210.6,
+   "celulas_serie": 108,
+   "celulas": 324,
+   "modulos": 7,
+   "fonte": "BMW: 83,9/80,7 kWh, 398,5 V, 210,6 Ah (mesma bateria do eDrive40).",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "31AW",
+    "31HD",
+    "71HD"
+   ]
+  },
+  {
+   "nome": "i4 eDrive35 (G26)",
+   "anos": "desde 2022",
+   "geracao": "Gen5",
+   "familia": [
+    "HD"
+   ],
+   "vin_regex": "^WB[A-Z0-9](4[1-4]AW|1[1-4]HD|5[1-4]HD)",
+   "foto": "i4",
+   "kwh_bruto": 70.2,
+   "kwh_liquido": 67.1,
+   "v_nominal": null,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "Valores de catálogo aproximados.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "41AW",
+    "11HD",
+    "51HD"
+   ]
+  },
+  {
+   "nome": "i5 eDrive40 / xDrive40 (G60)",
+   "anos": "desde 2023",
+   "geracao": "Gen5",
+   "familia": [
+    "HG"
+   ],
+   "vin_regex": "^WB[A-Z0-9](3[1-4]FK|6[1-4]HG|1[1-4]HG|3[1-4]HG)",
+   "foto": "i5_m60",
+   "kwh_bruto": 83.9,
+   "kwh_liquido": 81.2,
+   "v_nominal": null,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "81,2 kWh úteis; bruto aproximado.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "31FK",
+    "61HG",
+    "11HG",
+    "31HG"
+   ]
+  },
+  {
+   "nome": "i5 M60 (G60)",
+   "anos": "desde 2023",
+   "geracao": "Gen5",
+   "familia": [
+    "HG"
+   ],
+   "vin_regex": "^WB[A-Z0-9](4[1-4]FK|4[1-4]HG)",
+   "foto": "i5_m60",
+   "kwh_bruto": 83.9,
+   "kwh_liquido": 81.2,
+   "v_nominal": null,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "81,2 kWh úteis; bruto aproximado.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "41FK",
+    "41HG"
+   ]
+  },
+  {
+   "nome": "i5 Touring (G61)",
+   "anos": "desde 2024",
+   "geracao": "Gen5",
+   "familia": [
+    "HH"
+   ],
+   "vin_regex": "^WB[A-Z0-9](1[1-4]HH|7[1-4]HH|5[1-4]HH|3[1-4]HH|6[1-4]HH)",
+   "foto": "i5_touring",
+   "kwh_bruto": 83.9,
+   "kwh_liquido": 81.2,
+   "v_nominal": null,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "81,2 kWh úteis; bruto aproximado.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "11HH",
+    "71HH",
+    "51HH",
+    "31HH",
+    "61HH"
+   ]
+  },
+  {
+   "nome": "i7 eDrive50 / xDrive60 (G70)",
+   "anos": "2022–2026",
+   "geracao": "Gen5",
+   "familia": [],
+   "vin_regex": "^WB[A-Z0-9](5[1-4]EJ|4[1-4]EJ)",
+   "foto": "i7",
+   "kwh_bruto": 105.7,
+   "kwh_liquido": 101.7,
+   "v_nominal": 376.4,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "105,7/101,7 kWh, 376,4 V.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "51EJ",
+    "41EJ"
+   ]
+  },
+  {
+   "nome": "i7 M70 (G70)",
+   "anos": "2023–2026",
+   "geracao": "Gen5",
+   "familia": [],
+   "vin_regex": "^WB[A-Z0-9](8[1-4]EH)",
+   "foto": "i7_m70",
+   "kwh_bruto": 105.7,
+   "kwh_liquido": 101.7,
+   "v_nominal": 376.4,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "105,7/101,7 kWh, 376,4 V.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "81EH"
+   ]
+  },
+  {
+   "nome": "i7 50 / 60 / M70 xDrive (G70, 2026)",
+   "anos": "desde 2026",
+   "geracao": "Gen6",
+   "familia": [
+    "HY"
+   ],
+   "vin_regex": "^WB[A-Z0-9](7[1-4]HY|6[1-4]HY|8[1-4]HY)",
+   "foto": "i7_m70",
+   "kwh_bruto": null,
+   "kwh_liquido": 112.5,
+   "v_nominal": null,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "112,5 kWh úteis (publicado para o 60 xDrive).",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "71HY",
+    "61HY",
+    "81HY"
+   ]
+  },
+  {
+   "nome": "iX1 eDrive20 / xDrive30 (U11)",
+   "anos": "desde 2022",
+   "geracao": "Gen5",
+   "familia": [
+    "HM"
+   ],
+   "vin_regex": "^WB[A-Z0-9](6[1-4]EF|7[1-4]EG|1[1-4]HM|2[1-4]HM)",
+   "foto": "ix1",
+   "kwh_bruto": 66.5,
+   "kwh_liquido": 64.7,
+   "v_nominal": null,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "Valores de catálogo aproximados.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "61EF",
+    "71EG",
+    "11HM",
+    "21HM"
+   ]
+  },
+  {
+   "nome": "iX2 eDrive20 / xDrive30 (U10)",
+   "anos": "desde 2024",
+   "geracao": "Gen5",
+   "familia": [],
+   "vin_regex": "^WB[A-Z0-9](7[1-4]GM|5[1-4]GM|7[1-4]GN|8[1-4]GN)",
+   "foto": "ix2",
+   "kwh_bruto": 66.5,
+   "kwh_liquido": 64.8,
+   "v_nominal": null,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "Valores de catálogo aproximados.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "71GM",
+    "51GM",
+    "71GN",
+    "81GN"
+   ]
+  },
+  {
+   "nome": "iX xDrive40 (I20)",
+   "anos": "2021–2025",
+   "geracao": "Gen5",
+   "familia": [
+    "CF"
+   ],
+   "vin_regex": "^WB[A-Z0-9](1[1-4]CF)",
+   "foto": "ix",
+   "kwh_bruto": 76.6,
+   "kwh_liquido": 71.0,
+   "v_nominal": 330.3,
+   "ah_nominal": 232,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "BMW: 76,6/71,0 kWh.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "11CF"
+   ]
+  },
+  {
+   "nome": "iX xDrive50 (I20)",
+   "anos": "2021–2025",
+   "geracao": "Gen5",
+   "familia": [
+    "CF"
+   ],
+   "vin_regex": "^WB[A-Z0-9](2[1-4]CF)",
+   "foto": "ix",
+   "kwh_bruto": 111.5,
+   "kwh_liquido": 105.2,
+   "v_nominal": 369,
+   "ah_nominal": 303,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "BMW: 111,5/105,2 kWh.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "21CF"
+   ]
+  },
+  {
+   "nome": "iX M60 (I20)",
+   "anos": "2022–2025",
+   "geracao": "Gen5",
+   "familia": [
+    "CF"
+   ],
+   "vin_regex": "^WB[A-Z0-9](3[1-4]CF)",
+   "foto": "ix",
+   "kwh_bruto": 111.5,
+   "kwh_liquido": 105.2,
+   "v_nominal": 369,
+   "ah_nominal": 303,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "Mesma bateria do xDrive50.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "31CF"
+   ]
+  },
+  {
+   "nome": "iX xDrive45 (I20, 2025)",
+   "anos": "desde 2025",
+   "geracao": "Gen5",
+   "familia": [
+    "CF"
+   ],
+   "vin_regex": "^WB[A-Z0-9](4[1-4]CF)",
+   "foto": "ix_lci",
+   "kwh_bruto": null,
+   "kwh_liquido": 94.8,
+   "v_nominal": null,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "BMW: 94,8 kWh úteis.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "41CF"
+   ]
+  },
+  {
+   "nome": "iX xDrive60 (I20, 2025)",
+   "anos": "desde 2025",
+   "geracao": "Gen5",
+   "familia": [
+    "CF"
+   ],
+   "vin_regex": "^WB[A-Z0-9](5[1-4]CF)",
+   "foto": "ix_lci",
+   "kwh_bruto": null,
+   "kwh_liquido": 109.1,
+   "v_nominal": null,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "BMW: 109,1 kWh úteis.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "51CF"
+   ]
+  },
+  {
+   "nome": "iX M70 (I20, 2025)",
+   "anos": "desde 2025",
+   "geracao": "Gen5",
+   "familia": [
+    "CF"
+   ],
+   "vin_regex": "^WB[A-Z0-9](6[1-4]CF)",
+   "foto": "ix_lci",
+   "kwh_bruto": null,
+   "kwh_liquido": 108.9,
+   "v_nominal": null,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "BMW: 108,9 kWh úteis.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "61CF"
+   ]
+  },
+  {
+   "nome": "i3 Neue Klasse 50 xDrive (NA0)",
+   "anos": "desde 2026",
+   "geracao": "Gen6 (800 V)",
+   "familia": [
+    "JB"
+   ],
+   "vin_regex": "^WB[A-Z0-9](5[1-4]JB)",
+   "foto": null,
+   "kwh_bruto": null,
+   "kwh_liquido": 108.7,
+   "v_nominal": 698.9,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "108,7 kWh úteis, bateria do iX3 NA5.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "51JB"
+   ]
+  },
+  {
+   "nome": "i3 Neue Klasse 40 xDrive (NA0)",
+   "anos": "desde 2026",
+   "geracao": "Gen6 (800 V)",
+   "familia": [
+    "JB"
+   ],
+   "vin_regex": "^WB[A-Z0-9](3[1-4]JB)",
+   "foto": null,
+   "kwh_bruto": null,
+   "kwh_liquido": null,
+   "v_nominal": null,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "Capacidade ainda não confirmada.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "31JB"
+   ]
+  },
+  {
+   "nome": "iX4 40 xDrive",
+   "anos": "2026",
+   "geracao": "Gen6 (800 V)",
+   "familia": [
+    "HU"
+   ],
+   "vin_regex": "^WB[A-Z0-9](1[1-4]HU)",
+   "foto": null,
+   "kwh_bruto": null,
+   "kwh_liquido": 82.6,
+   "v_nominal": 671.6,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "BMW: 82,6 kWh úteis, 671,6 V.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "11HU"
+   ]
+  },
+  {
+   "nome": "iX4 50 xDrive",
+   "anos": "2026",
+   "geracao": "Gen6 (800 V)",
+   "familia": [
+    "HU"
+   ],
+   "vin_regex": "^WB[A-Z0-9](2[1-4]HU)",
+   "foto": null,
+   "kwh_bruto": null,
+   "kwh_liquido": 108.7,
+   "v_nominal": 698.9,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "BMW: 108,7 kWh úteis, 698,9 V.",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "21HU"
+   ]
+  },
+  {
+   "nome": "iX5 60 xDrive",
+   "anos": "2026",
+   "geracao": "Gen6 (800 V)",
+   "familia": [],
+   "vin_regex": "^WB[A-Z0-9](6[1-4]HV)",
+   "foto": null,
+   "kwh_bruto": null,
+   "kwh_liquido": 141.0,
+   "v_nominal": null,
+   "ah_nominal": null,
+   "celulas_serie": null,
+   "celulas": null,
+   "modulos": null,
+   "fonte": "BMW: 141 kWh úteis (UE).",
+   "confianca": "por confirmar no carro",
+   "codigos": [
+    "61HV"
+   ]
+  },
+  {
+   "nome": "i3 60 Ah (I01)",
+   "anos": "2013–2017",
+   "geracao": "i3",
+   "familia": [],
+   "vin_regex": "^WB[A-Z0-9](1Z2[12]|1Z4[12])",
+   "foto": "i3",
+   "kwh_bruto": 21.6,
+   "kwh_liquido": 18.8,
+   "v_nominal": 360,
+   "ah_nominal": 60,
+   "celulas_serie": 96,
+   "celulas": 96,
+   "modulos": 8,
+   "fonte": "Valores de catálogo.",
+   "confianca": "por confirmar no carro",
+   "aviso": "i3 antigo: lido com códigos próprios, ainda não confirmados num carro real. Não mostra a tensão de cada célula, só a mais baixa, a média e a mais alta.",
+   "codigos": [
+    "1Z21",
+    "1Z41"
+   ]
+  },
+  {
+   "nome": "i3 94 Ah (I01)",
+   "anos": "2016–2018",
+   "geracao": "i3",
+   "familia": [],
+   "vin_regex": "^WB[A-Z0-9](7Z2[12]|7Z4[12]|7Z6[12]|7Z8[12]|1Z6[12]|1Z8[12])",
+   "foto": "i3",
+   "kwh_bruto": 33.2,
+   "kwh_liquido": 27.2,
+   "v_nominal": 353,
+   "ah_nominal": 94,
+   "celulas_serie": 96,
+   "celulas": 96,
+   "modulos": 8,
+   "fonte": "Valores de catálogo.",
+   "confianca": "por confirmar no carro",
+   "aviso": "i3 antigo: lido com códigos próprios, ainda não confirmados num carro real. Não mostra a tensão de cada célula, só a mais baixa, a média e a mais alta.",
+   "codigos": [
+    "7Z21",
+    "7Z41",
+    "7Z61",
+    "7Z81",
+    "1Z61",
+    "1Z81"
+   ]
+  },
+  {
+   "nome": "i3 120 Ah (I01)",
+   "anos": "2018–2022",
+   "geracao": "i3",
+   "familia": [],
+   "vin_regex": "^WB[A-Z0-9](8P2[12]|8P6[12])",
+   "foto": "i3",
+   "kwh_bruto": 42.2,
+   "kwh_liquido": 37.9,
+   "v_nominal": 352.2,
+   "ah_nominal": 120,
+   "celulas_serie": 96,
+   "celulas": 96,
+   "modulos": 8,
+   "fonte": "Valores de catálogo.",
+   "confianca": "por confirmar no carro",
+   "aviso": "i3 antigo: lido com códigos próprios, ainda não confirmados num carro real. Não mostra a tensão de cada célula, só a mais baixa, a média e a mais alta.",
+   "codigos": [
+    "8P21",
+    "8P61"
+   ]
+  }
+ ],
+ "fotos": {
+  "i3": {
+   "autor": "Dinkun Chen",
+   "licenca": "CC BY-SA 4.0",
+   "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:BMW_i3_(I01)_China_(2).jpg",
+   "ficheiro_original": "BMW i3 (I01) China (2).jpg"
+  },
+  "ix3_g08": {
+   "autor": "Alexander Migl",
+   "licenca": "CC BY-SA 4.0",
+   "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:BMW_iX3_G08_FL_DSC_9318.jpg",
+   "ficheiro_original": "BMW iX3 G08 FL DSC 9318.jpg"
+  },
+  "ix3_na5": {
+   "autor": "© M 93",
+   "licenca": "CC BY-SA 3.0 de",
+   "url_licenca": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "pagina": "https://commons.wikimedia.org/wiki/File:BMW_iX3_50_xDrive_M_Sportpaket_Pro_(NA5)_%E2%80%93_f_17052026.jpg",
+   "ficheiro_original": "BMW iX3 50 xDrive M Sportpaket Pro (NA5) – f 17052026.jpg"
+  },
+  "i4": {
+   "autor": "Alexander-93",
+   "licenca": "CC BY-SA 4.0",
+   "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:2024_BMW_i4_DSC_6007.jpg",
+   "ficheiro_original": "2024 BMW i4 DSC 6007.jpg"
+  },
+  "i4_m50": {
+   "autor": "Calreyn88",
+   "licenca": "CC BY-SA 4.0",
+   "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:2022_BMW_i4_M50.jpg",
+   "ficheiro_original": "2022 BMW i4 M50.jpg"
+  },
+  "ix": {
+   "autor": "Calreyn88",
+   "licenca": "CC BY-SA 4.0",
+   "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:2022_BMW_IX_xDrive_40_M_Sport.jpg",
+   "ficheiro_original": "2022 BMW IX xDrive 40 M Sport.jpg"
+  },
+  "ix_lci": {
+   "autor": "Wikisympathisant",
+   "licenca": "CC BY-SA 4.0",
+   "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:2025-05_BMW_iX_LCI-front.jpg",
+   "ficheiro_original": "2025-05 BMW iX LCI-front.jpg"
+  },
+  "i5_m60": {
+   "autor": "MrWalkr",
+   "licenca": "CC BY-SA 4.0",
+   "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:2023_BMW_i5_M60.jpg",
+   "ficheiro_original": "2023 BMW i5 M60.jpg"
+  },
+  "i5_touring": {
+   "autor": "Tokumeigakarinoaoshima",
+   "licenca": "CC BY-SA 4.0",
+   "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:BMW_i5_eDrive40_Touring_(G61)_front.jpg",
+   "ficheiro_original": "BMW i5 eDrive40 Touring (G61) front.jpg"
+  },
+  "i7": {
+   "autor": "Wikisympathisant",
+   "licenca": "CC BY-SA 4.0",
+   "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:2023-04_BMW_i7_xDrive60_front.jpg",
+   "ficheiro_original": "2023-04 BMW i7 xDrive60 front.jpg"
+  },
+  "i7_m70": {
+   "autor": "Calreyn88",
+   "licenca": "CC BY-SA 4.0",
+   "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:2023_BMW_i7_M70_xDrive.jpg",
+   "ficheiro_original": "2023 BMW i7 M70 xDrive.jpg"
+  },
+  "ix1": {
+   "autor": "© M 93",
+   "licenca": "CC BY-SA 3.0 de",
+   "url_licenca": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "pagina": "https://commons.wikimedia.org/wiki/File:BMW_iX1_xDrive30_(U11)_%E2%80%93_f_05052024.jpg",
+   "ficheiro_original": "BMW iX1 xDrive30 (U11) – f 05052024.jpg"
+  },
+  "ix2": {
+   "autor": "Tokumeigakarinoaoshima",
+   "licenca": "CC BY-SA 4.0",
+   "url_licenca": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:BMW_iX2_xDrive30_M_Sport_(U10)_front.jpg",
+   "ficheiro_original": "BMW iX2 xDrive30 M Sport (U10) front.jpg"
+  }
+ }
+}

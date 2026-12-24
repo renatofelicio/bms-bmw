@@ -1,0 +1,783 @@
+{
+ "id": "bmw_i3",
+ "nome": "BMW i3 (I01, 2013–2022)",
+ "versao": "0.1",
+ "nota": "Códigos do i3 antigo. Identificadores e escalas vistos em projetos abertos (OVMS vehicle_bmwi3, com base no ediabaslib; Battery-Emulator). A tensão de cada célula só existe através de uma rotina (0x31 AD6E), que este programa não usa por ser só de leitura.",
+ "ecus": {
+  "GW": "10",
+  "SME": "07",
+  "BDC": "40",
+  "EME": "1A",
+  "KOMBI": "60"
+ },
+ "ler_dtcs": [
+  "SME"
+ ],
+ "ecus_avarias": [
+  "07",
+  "10",
+  "12",
+  "14",
+  "15",
+  "1A",
+  "22",
+  "29",
+  "30",
+  "40",
+  "56",
+  "5D",
+  "5E",
+  "60",
+  "61",
+  "63",
+  "67",
+  "78"
+ ],
+ "nomes_ecus": {
+  "07": "Bateria de alta tensão (SME)",
+  "10": "Gateway",
+  "12": "Eletrónica do motor (EDME)",
+  "14": "Ficha de carregamento (LIM)",
+  "15": "Carregador (KLE)",
+  "1A": "Eletrónica de potência (EME)",
+  "22": "Equipamento opcional (SAS)",
+  "29": "Travões/estabilidade (DSC)",
+  "30": "Direção assistida (EPS)",
+  "40": "BDC (carroçaria)",
+  "56": "Tejadilho (FZD)",
+  "5D": "Câmara (KAFAS)",
+  "5E": "Seletor de marcha",
+  "60": "Painel de instrumentos",
+  "63": "Unidade central (rádio)",
+  "67": "Comando iDrive",
+  "78": "Ar condicionado"
+ },
+ "itens": [
+  {
+   "id": "sme_serie",
+   "nome": "Nº de série da centralina da bateria",
+   "ecu": "SME",
+   "did": "F18C",
+   "tipo": "ascii",
+   "pos": 0,
+   "fator": 1,
+   "unid": "",
+   "grupo": "identificacao",
+   "confianca": "código normalizado (UDS)"
+  },
+  {
+   "id": "km",
+   "nome": "Quilómetros",
+   "ecu": "KOMBI",
+   "did": "D10D",
+   "tipo": "u32",
+   "pos": 0,
+   "fator": 1,
+   "unid": "km",
+   "grupo": "identificacao",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "invalidos": [
+    4294967295
+   ]
+  },
+  {
+   "id": "n_celulas",
+   "nome": "Nº de células",
+   "ecu": "SME",
+   "did": "DF71",
+   "tipo": "u16",
+   "pos": 0,
+   "fator": 1,
+   "unid": "",
+   "grupo": "identificacao",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "invalidos": [
+    0,
+    65535
+   ]
+  },
+  {
+   "id": "n_modulos",
+   "nome": "Nº de módulos",
+   "ecu": "SME",
+   "did": "DF71",
+   "tipo": "u8",
+   "pos": 3,
+   "fator": 1,
+   "unid": "",
+   "grupo": "identificacao",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "invalidos": [
+    0,
+    255
+   ]
+  },
+  {
+   "id": "hv_tensao_2",
+   "nome": "Tensão (2.ª medição)",
+   "ecu": "SME",
+   "did": "DDB4",
+   "tipo": "u16",
+   "pos": 0,
+   "fator": 0.01,
+   "unid": "V",
+   "grupo": "alta_tensao",
+   "confianca": "definição OVMS/ediabaslib; a testar no carro",
+   "invalidos": [
+    0,
+    65535
+   ]
+  },
+  {
+   "id": "hv_tensao",
+   "nome": "Tensão da bateria",
+   "ecu": "SME",
+   "did": "DD68",
+   "tipo": "u16",
+   "pos": 0,
+   "fator": 0.01,
+   "unid": "V",
+   "grupo": "alta_tensao",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "recurso": "hv_tensao_2",
+   "invalidos": [
+    0,
+    65535
+   ]
+  },
+  {
+   "id": "hv_corrente",
+   "nome": "Corrente (sinal por confirmar)",
+   "ecu": "SME",
+   "did": "DD69",
+   "tipo": "s32",
+   "pos": 0,
+   "fator": 0.01,
+   "unid": "A",
+   "grupo": "alta_tensao",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "invalidos": [
+    2147483647,
+    -2147483648
+   ]
+  },
+  {
+   "id": "soc_bms",
+   "nome": "Estado de carga (gestor da bateria)",
+   "ecu": "SME",
+   "did": "DDC4",
+   "tipo": "u16",
+   "pos": 0,
+   "fator": 0.01,
+   "unid": "%",
+   "grupo": "alta_tensao",
+   "confianca": "definição OVMS/ediabaslib; a testar no carro",
+   "invalidos": [
+    65535
+   ]
+  },
+  {
+   "id": "soc",
+   "nome": "Estado de carga real (média das células)",
+   "ecu": "SME",
+   "did": "DFA0",
+   "tipo": "u16",
+   "pos": 28,
+   "fator": 0.01,
+   "unid": "%",
+   "grupo": "alta_tensao",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "recurso": "soc_bms",
+   "invalidos": [
+    65535
+   ]
+  },
+  {
+   "id": "soc_min",
+   "nome": "Estado de carga: célula mais baixa",
+   "ecu": "SME",
+   "did": "DFA0",
+   "tipo": "u16",
+   "pos": 24,
+   "fator": 0.01,
+   "unid": "%",
+   "grupo": "alta_tensao",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "invalidos": [
+    65535
+   ]
+  },
+  {
+   "id": "soc_max",
+   "nome": "Estado de carga: célula mais alta",
+   "ecu": "SME",
+   "did": "DFA0",
+   "tipo": "u16",
+   "pos": 26,
+   "fator": 0.01,
+   "unid": "%",
+   "grupo": "alta_tensao",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "invalidos": [
+    65535
+   ]
+  },
+  {
+   "id": "soc_painel",
+   "nome": "Estado de carga mostrado no painel",
+   "ecu": "SME",
+   "did": "DDBC",
+   "tipo": "u16",
+   "pos": 0,
+   "fator": 0.1,
+   "unid": "%",
+   "grupo": "alta_tensao",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "invalidos": [
+    65535
+   ]
+  },
+  {
+   "id": "isolamento_kohm",
+   "nome": "Resistência de isolamento",
+   "ecu": "SME",
+   "did": "DD6A",
+   "tipo": "u16",
+   "pos": 2,
+   "fator": 1,
+   "unid": "kΩ",
+   "grupo": "alta_tensao",
+   "confianca": "definição OVMS/ediabaslib; a testar no carro",
+   "valido_se": {
+    "pos": 7,
+    "valor": 1
+   },
+   "invalidos": [
+    65535
+   ]
+  },
+  {
+   "id": "soh_ref",
+   "nome": "SoH filtrado",
+   "ecu": "SME",
+   "did": "DDB7",
+   "tipo": "u8",
+   "pos": 0,
+   "fator": 1,
+   "unid": "%",
+   "grupo": "saude",
+   "confianca": "definição OVMS/ediabaslib; a testar no carro",
+   "invalidos": [
+    0,
+    255
+   ]
+  },
+  {
+   "id": "soh",
+   "nome": "Estado de saúde (SoH)",
+   "ecu": "SME",
+   "did": "6335",
+   "tipo": "u32",
+   "pos": 0,
+   "fator": 1,
+   "unid": "%",
+   "grupo": "saude",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "recurso": "soh_ref",
+   "invalidos": [
+    0,
+    255,
+    4294967295
+   ]
+  },
+  {
+   "id": "capacidade_ah",
+   "nome": "Capacidade atual (média das células)",
+   "ecu": "SME",
+   "did": "DFA0",
+   "tipo": "u16",
+   "pos": 4,
+   "fator": 0.01,
+   "unid": "Ah",
+   "grupo": "saude",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "invalidos": [
+    0,
+    65535
+   ]
+  },
+  {
+   "id": "capacidade_min_ah",
+   "nome": "Capacidade da célula mais fraca",
+   "ecu": "SME",
+   "did": "DFA0",
+   "tipo": "u16",
+   "pos": 0,
+   "fator": 0.01,
+   "unid": "Ah",
+   "grupo": "saude",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "invalidos": [
+    0,
+    65535
+   ]
+  },
+  {
+   "id": "capacidade_max_ah",
+   "nome": "Capacidade da célula mais forte",
+   "ecu": "SME",
+   "did": "DFA0",
+   "tipo": "u16",
+   "pos": 2,
+   "fator": 0.01,
+   "unid": "Ah",
+   "grupo": "saude",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "invalidos": [
+    0,
+    65535
+   ]
+  },
+  {
+   "id": "mod_soh",
+   "nome": "Capacidade mínima de cada módulo (8)",
+   "ecu": "SME",
+   "did": "D681",
+   "tipo": "array_u8",
+   "pos": 0,
+   "fator": 1,
+   "unid": "%",
+   "grupo": "saude",
+   "confianca": "definição OVMS/ediabaslib; a testar no carro",
+   "n": 8,
+   "invalidos": [
+    0,
+    255
+   ]
+  },
+  {
+   "id": "resistencia_pct",
+   "nome": "Envelhecimento da resistência interna",
+   "ecu": "SME",
+   "did": "DDB6",
+   "tipo": "u16",
+   "pos": 0,
+   "fator": 0.1,
+   "unid": "%",
+   "grupo": "saude",
+   "confianca": "definição OVMS/ediabaslib; a testar no carro",
+   "invalidos": [
+    65535
+   ]
+  },
+  {
+   "id": "resistencia_fator",
+   "nome": "Fator de resistência (1 = nova)",
+   "ecu": "SME",
+   "did": "DFA0",
+   "tipo": "u16",
+   "pos": 22,
+   "fator": 0.0001,
+   "unid": "",
+   "grupo": "saude",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "invalidos": [
+    0,
+    65535
+   ]
+  },
+  {
+   "id": "teste_cap_soh",
+   "nome": "Último teste de capacidade guardado: SoH",
+   "ecu": "SME",
+   "did": "D6CC",
+   "tipo": "u16",
+   "pos": 0,
+   "fator": 0.01,
+   "unid": "%",
+   "grupo": "saude",
+   "confianca": "definição OVMS/ediabaslib; a testar no carro",
+   "invalidos": [
+    0,
+    65535
+   ]
+  },
+  {
+   "id": "ddbf_min",
+   "nome": "Tensão mínima de célula (2.ª medição)",
+   "ecu": "SME",
+   "did": "DDBF",
+   "tipo": "u16",
+   "pos": 0,
+   "fator": 0.001,
+   "unid": "V",
+   "grupo": "celulas",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "invalidos": [
+    0,
+    65535
+   ]
+  },
+  {
+   "id": "ddbf_max",
+   "nome": "Tensão máxima de célula (2.ª medição)",
+   "ecu": "SME",
+   "did": "DDBF",
+   "tipo": "u16",
+   "pos": 2,
+   "fator": 0.001,
+   "unid": "V",
+   "grupo": "celulas",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "invalidos": [
+    0,
+    65535
+   ]
+  },
+  {
+   "id": "cel_v_min",
+   "nome": "Tensão mínima de célula",
+   "ecu": "SME",
+   "did": "DFA0",
+   "tipo": "u16",
+   "pos": 6,
+   "fator": 0.0001,
+   "unid": "V",
+   "grupo": "celulas",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "recurso": "ddbf_min",
+   "invalidos": [
+    0,
+    65535
+   ]
+  },
+  {
+   "id": "cel_v_max",
+   "nome": "Tensão máxima de célula",
+   "ecu": "SME",
+   "did": "DFA0",
+   "tipo": "u16",
+   "pos": 8,
+   "fator": 0.0001,
+   "unid": "V",
+   "grupo": "celulas",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "recurso": "ddbf_max",
+   "invalidos": [
+    0,
+    65535
+   ]
+  },
+  {
+   "id": "cel_v_media",
+   "nome": "Tensão média das células",
+   "ecu": "SME",
+   "did": "DFA0",
+   "tipo": "u16",
+   "pos": 10,
+   "fator": 0.0001,
+   "unid": "V",
+   "grupo": "celulas",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "invalidos": [
+    0,
+    65535
+   ]
+  },
+  {
+   "id": "cel_ocv_min",
+   "nome": "Tensão mínima em repouso",
+   "ecu": "SME",
+   "did": "DFA0",
+   "tipo": "u16",
+   "pos": 30,
+   "fator": 0.0001,
+   "unid": "V",
+   "grupo": "celulas",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "invalidos": [
+    0,
+    65535
+   ]
+  },
+  {
+   "id": "cel_ocv_max",
+   "nome": "Tensão máxima em repouso",
+   "ecu": "SME",
+   "did": "DFA0",
+   "tipo": "u16",
+   "pos": 32,
+   "fator": 0.0001,
+   "unid": "V",
+   "grupo": "celulas",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "invalidos": [
+    0,
+    65535
+   ]
+  },
+  {
+   "id": "dsoc_atual",
+   "nome": "Diferença de carga entre células",
+   "ecu": "SME",
+   "did": "DDC8",
+   "tipo": "u16",
+   "pos": 0,
+   "fator": 0.01,
+   "unid": "%",
+   "grupo": "celulas",
+   "confianca": "definição OVMS/ediabaslib; a testar no carro",
+   "invalidos": [
+    65535
+   ]
+  },
+  {
+   "id": "cel_temperaturas",
+   "nome": "Temperaturas (2 sensores por módulo)",
+   "ecu": "SME",
+   "did": "D6CF",
+   "tipo": "array_s8",
+   "pos": 0,
+   "fator": 1,
+   "unid": "°C",
+   "grupo": "temperaturas",
+   "confianca": "definição OVMS/ediabaslib; a testar no carro",
+   "n": 16,
+   "invalidos": [
+    127,
+    -128
+   ]
+  },
+  {
+   "id": "temp_min_2",
+   "nome": "Temperatura mínima (2.ª medição)",
+   "ecu": "SME",
+   "did": "DFA0",
+   "tipo": "s16",
+   "pos": 12,
+   "fator": 0.01,
+   "unid": "°C",
+   "grupo": "temperaturas",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "invalidos": [
+    32767,
+    -32768
+   ]
+  },
+  {
+   "id": "temp_min",
+   "nome": "Temperatura mínima",
+   "ecu": "SME",
+   "did": "DDC0",
+   "tipo": "s16",
+   "pos": 0,
+   "fator": 0.01,
+   "unid": "°C",
+   "grupo": "temperaturas",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "recurso": "temp_min_2",
+   "invalidos": [
+    32767,
+    -32768
+   ]
+  },
+  {
+   "id": "temp_max_2",
+   "nome": "Temperatura máxima (2.ª medição)",
+   "ecu": "SME",
+   "did": "DFA0",
+   "tipo": "s16",
+   "pos": 14,
+   "fator": 0.01,
+   "unid": "°C",
+   "grupo": "temperaturas",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "invalidos": [
+    32767,
+    -32768
+   ]
+  },
+  {
+   "id": "temp_max",
+   "nome": "Temperatura máxima",
+   "ecu": "SME",
+   "did": "DDC0",
+   "tipo": "s16",
+   "pos": 2,
+   "fator": 0.01,
+   "unid": "°C",
+   "grupo": "temperaturas",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "recurso": "temp_max_2",
+   "invalidos": [
+    32767,
+    -32768
+   ]
+  },
+  {
+   "id": "temp_media_2",
+   "nome": "Temperatura média (2.ª medição)",
+   "ecu": "SME",
+   "did": "DFA0",
+   "tipo": "s16",
+   "pos": 16,
+   "fator": 0.01,
+   "unid": "°C",
+   "grupo": "temperaturas",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "invalidos": [
+    32767,
+    -32768
+   ]
+  },
+  {
+   "id": "temp_media",
+   "nome": "Temperatura média",
+   "ecu": "SME",
+   "did": "DDC0",
+   "tipo": "s16",
+   "pos": 4,
+   "fator": 0.01,
+   "unid": "°C",
+   "grupo": "temperaturas",
+   "confianca": "definição OVMS/ediabaslib, lido em i3 reais por outros projetos; não confirmado por nós num carro",
+   "recurso": "temp_media_2",
+   "invalidos": [
+    32767,
+    -32768
+   ]
+  },
+  {
+   "id": "temp_refrigeracao",
+   "nome": "Temperatura da refrigeração",
+   "ecu": "SME",
+   "did": "DD6C",
+   "tipo": "s16",
+   "pos": 0,
+   "fator": 0.01,
+   "unid": "°C",
+   "grupo": "temperaturas",
+   "confianca": "definição OVMS/ediabaslib; a testar no carro",
+   "invalidos": [
+    32767,
+    -32768
+   ]
+  },
+  {
+   "id": "energia_total_kwh",
+   "nome": "Energia total movimentada pela bateria",
+   "ecu": "SME",
+   "did": "E50D",
+   "tipo": "u32",
+   "pos": 12,
+   "fator": 0.1,
+   "unid": "kWh",
+   "grupo": "contadores",
+   "confianca": "definição OVMS/ediabaslib; a testar no carro",
+   "invalidos": [
+    4294967295
+   ]
+  },
+  {
+   "id": "carga_rapida_quente",
+   "nome": "Parte de carga rápida (a quente)",
+   "ecu": "SME",
+   "did": "E50D",
+   "tipo": "u16",
+   "pos": 0,
+   "fator": 0.01,
+   "unid": "%",
+   "grupo": "contadores",
+   "confianca": "definição OVMS/ediabaslib; a testar no carro",
+   "invalidos": [
+    65535
+   ]
+  },
+  {
+   "id": "carga_rapida_frio",
+   "nome": "Parte de carga rápida (a frio)",
+   "ecu": "SME",
+   "did": "E50D",
+   "tipo": "u16",
+   "pos": 2,
+   "fator": 0.01,
+   "unid": "%",
+   "grupo": "contadores",
+   "confianca": "definição OVMS/ediabaslib; a testar no carro",
+   "invalidos": [
+    65535
+   ]
+  },
+  {
+   "id": "b12_tensao",
+   "nome": "12 V: tensão (medida no conversor)",
+   "ecu": "EME",
+   "did": "DDF6",
+   "tipo": "u16",
+   "pos": 0,
+   "fator": 0.01,
+   "unid": "V",
+   "grupo": "bateria_12v",
+   "confianca": "definição OVMS/ediabaslib; a testar no carro",
+   "invalidos": [
+    0,
+    65535
+   ]
+  },
+  {
+   "id": "dcdc_corrente",
+   "nome": "12 V: corrente do conversor",
+   "ecu": "EME",
+   "did": "DDF6",
+   "tipo": "s16",
+   "pos": 2,
+   "fator": 0.1,
+   "unid": "A",
+   "grupo": "bateria_12v",
+   "confianca": "definição OVMS/ediabaslib; a testar no carro",
+   "invalidos": [
+    32767,
+    -32768
+   ]
+  },
+  {
+   "id": "bruto_d6ce",
+   "nome": "Últimas 5 correções do SoH",
+   "ecu": "SME",
+   "did": "D6CE",
+   "tipo": "hex",
+   "pos": 0,
+   "fator": 1,
+   "unid": "",
+   "grupo": "contadores",
+   "confianca": "definição OVMS/ediabaslib; a testar no carro",
+   "oculto": true
+  },
+  {
+   "id": "bruto_d67f",
+   "nome": "Perda de carga das células",
+   "ecu": "SME",
+   "did": "D67F",
+   "tipo": "hex",
+   "pos": 0,
+   "fator": 1,
+   "unid": "",
+   "grupo": "contadores",
+   "confianca": "definição OVMS/ediabaslib; a testar no carro",
+   "oculto": true
+  },
+  {
+   "id": "bruto_ddeb",
+   "nome": "Últimos 5 carregamentos",
+   "ecu": "SME",
+   "did": "DDEB",
+   "tipo": "hex",
+   "pos": 0,
+   "fator": 1,
+   "unid": "",
+   "grupo": "contadores",
+   "confianca": "definição OVMS/ediabaslib; a testar no carro",
+   "oculto": true
+  }
+ ]
+}
