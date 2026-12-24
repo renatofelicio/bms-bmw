@@ -4,8 +4,13 @@ Lê o estado da bateria de alta tensão de BMW elétricos pelo **cabo ENET**, nu
 Identifica o carro pelo VIN, mostra um relatório detalhado (saúde, células, módulos, temperaturas), imprime em PDF
 e guarda o histórico de cada carro. Funciona sem internet e sem contas.
 
+**Testado em BMW Gen5** (5.ª geração eDrive), num iX3 (G08) de 2022. Os outros modelos ainda estão por testar.
+
+**Faça *fork*, use e melhore à vontade.** Toda a ajuda é bem-vinda, e desde já obrigado a quem contribuir.
+
 *English: Windows tool that reads the high-voltage battery health of BMW EVs over an ENET cable. Read-only, offline.
-Only confirmed on an iX3 (G08) so far; testers with other models are welcome. Issues in English are fine.*
+Tested on BMW Gen5 (a 2022 iX3 G08); other models are still untested. Feel free to fork and improve it: contributions,
+testers and issues in English are all welcome. Thank you!*
 
 > **Em testes.** Use por sua conta e risco. Projeto independente, sem ligação à BMW. O resultado é informativo:
 > para efeitos de garantia só conta o teste oficial da BMW.
@@ -19,8 +24,9 @@ escreva, apague avarias, faça reset, corra rotinas ou peça acesso de seguranç
 
 | Modelo | Estado |
 |---|---|
-| iX3 (G08) | Confirmado num carro real de 2022 |
-| i4, i5, i7, iX, iX1, iX2 e Gen6 | Usa os códigos do iX3; **por testar** |
+| iX3 (G08), Gen5 | **Testado** num carro real de 2022 |
+| i4, i5, i7, iX, iX1, iX2 (também Gen5) | Usa os códigos do iX3; **por testar** |
+| Neue Klasse (Gen6) | Usa os códigos do iX3; **por testar**, pode não funcionar |
 | i3 (I01) | Perfil próprio, com códigos de outros projetos abertos; **por testar**. Não lê a tensão de cada célula |
 
 A carga e a saúde da bateria de 12 V estão protegidas no carro e não são lidas (só a tensão).
@@ -71,5 +77,16 @@ Usa o carro simulado e cópias temporárias. Não precisa de carro.
 | `bmsapp/ha.py` | Envio opcional para o Home Assistant |
 | `bmsapp/simulador.py` | Carro simulado |
 
+## Agradecimentos
+Este projeto não lia o i3 sem o trabalho aberto de outras pessoas:
+
+- **Ulrich Holeschak** e colaboradores: [ediabaslib / Deep OBD](https://github.com/uholeschak/ediabaslib), a origem das definições das centralinas do i3.
+- **Steve Davies**, **Michael Balzer**, **Michael Geddes**, **Ludovic Lange** e a comunidade [Open Vehicles (OVMS)](https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3): módulo do BMW i3.
+- **dalathegreat** e colaboradores: [Battery-Emulator](https://github.com/dalathegreat/Battery-Emulator).
+- Os **fotógrafos do Wikimedia Commons**, nomeados um a um em [CREDITOS.md](CREDITOS.md).
+
+Falta alguém ou há algum erro? Abra um *issue* e corrige-se.
+
 ## Licença
+Criado por [renatofelicio](https://github.com/renatofelicio), com a ajuda do Claude (Anthropic).
 [GPL-3.0](LICENSE). Fotos e origem dos códigos em [CREDITOS.md](CREDITOS.md).

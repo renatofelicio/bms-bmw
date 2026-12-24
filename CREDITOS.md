@@ -5,10 +5,10 @@ O código e os perfis deste projeto estão sob a licença **GPL-3.0** (ver `LICE
 ## Códigos de leitura (DIDs)
 - `bmsapp/perfis/bmw_ev.json`: encontrados por varredura, só de leitura, num iX3 G08 real.
 - `bmsapp/perfis/bmw_i3.json`: identificadores e escalas vistos em projetos abertos:
-  [OVMS](https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3) (módulo `vehicle_bmwi3`; os ficheiros de
+  [OVMS](https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3) (módulo `vehicle_bmwi3`, de Steve Davies com contributos de Michael Balzer, Michael Geddes e Ludovic Lange; os ficheiros de
   definições derivam do ediabaslib e são GPL-3.0),
-  [ediabaslib](https://github.com/uholeschak/ediabaslib) (GPL-3.0) e
-  [Battery-Emulator](https://github.com/dalathegreat/Battery-Emulator) (GPL-3.0).
+  [ediabaslib](https://github.com/uholeschak/ediabaslib), de Ulrich Holeschak e colaboradores (GPL-3.0), e
+  [Battery-Emulator](https://github.com/dalathegreat/Battery-Emulator), de dalathegreat e colaboradores (GPL-3.0).
 
 ## Fotos (`bmsapp/modelos/fotos/`)
 Não estão sob a GPL. São do Wikimedia Commons, reduzidas para este programa, cada uma com a licença indicada.
